@@ -1,0 +1,2420 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>📐 Math IIT JEE — Select Your Class</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Baloo+2:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:#06030f; --card:#0d0820; --border:#2a1f4a;
+      --gold:#FFD700; --gold2:#FFA500; --cyan:#00E5FF;
+      --pink:#FF4081; --green:#00E676; --purple:#7C4DFF;
+      --purple2:#B388FF; --text:#F0EEFF; --text-sec:#9B8FC4; --red:#FF1744;
+    }
+    body { font-family:'Baloo 2',cursive; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
+    body::before {
+      content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+      background-image:
+        radial-gradient(1px 1px at 15% 25%,rgba(255,215,0,.6) 0%,transparent 100%),
+        radial-gradient(1px 1px at 75% 12%,rgba(0,229,255,.5) 0%,transparent 100%),
+        radial-gradient(1.5px 1.5px at 45% 68%,rgba(255,64,129,.4) 0%,transparent 100%),
+        radial-gradient(1px 1px at 8% 88%,rgba(255,215,0,.3) 0%,transparent 100%),
+        radial-gradient(1px 1px at 92% 55%,rgba(124,77,255,.5) 0%,transparent 100%),
+        radial-gradient(1px 1px at 33% 48%,rgba(0,230,118,.3) 0%,transparent 100%),
+        radial-gradient(1px 1px at 62% 82%,rgba(0,229,255,.4) 0%,transparent 100%),
+        radial-gradient(1px 1px at 78% 42%,rgba(255,215,0,.4) 0%,transparent 100%),
+        radial-gradient(1px 1px at 55% 18%,rgba(255,64,129,.3) 0%,transparent 100%),
+        radial-gradient(1px 1px at 28% 72%,rgba(0,229,255,.3) 0%,transparent 100%);
+    }
+
+    /* ======= MAIN PAGE ======= */
+    #mainPage { position:relative; z-index:1; }
+    .main-header {
+      background:linear-gradient(135deg,#0a0030 0%,#0d1b7a 40%,#1a0040 100%);
+      border-bottom:2px solid var(--gold);
+      padding:2.5rem 1rem 2rem;
+      text-align:center;
+      overflow:hidden;
+      position:relative;
+    }
+    .main-header::before {
+      content:''; position:absolute; inset:0;
+      background:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(255,215,0,.03) 20px,rgba(255,215,0,.03) 21px);
+    }
+    .main-header::after {
+      content:''; position:absolute; bottom:-2px; left:0; right:0; height:1px;
+      background:linear-gradient(90deg,transparent,var(--cyan),var(--gold),var(--pink),transparent);
+    }
+    .sigma-icon { font-size:52px; line-height:1; margin-bottom:8px; animation:floatIcon 3s ease-in-out infinite; display:block; }
+    @keyframes floatIcon { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-10px) rotate(3deg)} }
+    .main-header h1 {
+      font-family:'Rajdhani',sans-serif; font-size:38px; font-weight:700;
+      background:linear-gradient(90deg,var(--gold),var(--cyan),var(--gold2),var(--pink));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      letter-spacing:3px; margin-bottom:6px;
+    }
+    .main-header .subtitle {
+      color:var(--text-sec); font-size:14px; font-weight:600; letter-spacing:2px;
+      text-transform:uppercase; margin-bottom:14px;
+    }
+    .badge-row { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+    .badge { font-size:11px; font-weight:700; padding:3px 12px; border-radius:20px; letter-spacing:1px; }
+    .badge.g { background:rgba(255,215,0,.12); border:1px solid rgba(255,215,0,.4); color:var(--gold); }
+    .badge.c { background:rgba(0,229,255,.1); border:1px solid rgba(0,229,255,.4); color:var(--cyan); }
+    .badge.p { background:rgba(255,64,129,.1); border:1px solid rgba(255,64,129,.4); color:var(--pink); }
+
+    .main-container { max-width:1100px; margin:0 auto; padding:2rem .75rem 4rem; }
+
+    .section-label {
+      font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:700;
+      color:var(--text-sec); letter-spacing:3px; text-transform:uppercase;
+      margin-bottom:1rem; display:flex; align-items:center; gap:10px;
+    }
+    .section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+
+    .chapters-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+      gap:16px;
+      margin-bottom:2.5rem;
+    }
+
+    .chapter-card {
+      background:linear-gradient(135deg,#0d0820,#130a28);
+      border-radius:16px; border:1px solid var(--border);
+      padding:1.4rem 1.2rem;
+      cursor:pointer;
+      transition:all .22s ease;
+      position:relative; overflow:hidden;
+    }
+    .chapter-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:2px;
+      background:var(--accent-color, linear-gradient(90deg,var(--gold),var(--cyan)));
+      opacity:0.8;
+    }
+    .chapter-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(124,77,255,.25); border-color:rgba(124,77,255,.4); }
+    .chapter-card.available:hover { box-shadow:0 12px 32px var(--glow-color, rgba(255,215,0,.2)); }
+    .chapter-card.coming-soon { opacity:0.55; cursor:not-allowed; }
+    .chapter-card.coming-soon:hover { transform:none; box-shadow:none; }
+
+    .ch-icon { font-size:34px; margin-bottom:10px; display:block; }
+    .ch-name {
+      font-family:'Rajdhani',sans-serif; font-size:18px; font-weight:700;
+      color:var(--text); margin-bottom:4px; letter-spacing:.5px;
+    }
+    .ch-desc { font-size:12px; color:var(--text-sec); line-height:1.5; margin-bottom:12px; }
+    .ch-tags { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+    .ch-tag {
+      font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px;
+      background:rgba(124,77,255,.15); color:var(--purple2);
+      border:1px solid rgba(124,77,255,.2); letter-spacing:.5px;
+    }
+    .ch-footer { display:flex; align-items:center; justify-content:space-between; }
+    .ch-status {
+      font-size:11px; font-weight:700; padding:4px 10px; border-radius:8px;
+    }
+    .ch-status.ready { background:rgba(0,230,118,.15); color:var(--green); border:1px solid rgba(0,230,118,.3); }
+    .ch-status.soon { background:rgba(155,143,196,.1); color:var(--text-sec); border:1px solid rgba(155,143,196,.2); }
+    .ch-arrow { color:var(--gold); font-size:18px; transition:transform .2s; }
+    .chapter-card.available:hover .ch-arrow { transform:translateX(4px); }
+
+    .stats-bar {
+      display:flex; gap:12px; flex-wrap:wrap;
+      background:rgba(13,8,32,.9); border:1px solid var(--border);
+      border-radius:14px; padding:1.1rem 1.4rem; margin-bottom:2rem;
+      backdrop-filter:blur(12px);
+    }
+    .stat-item { flex:1; min-width:80px; text-align:center; }
+    .stat-num { font-family:'Rajdhani',sans-serif; font-size:26px; font-weight:700; color:var(--gold); display:block; }
+    .stat-lbl { font-size:11px; color:var(--text-sec); letter-spacing:.5px; text-transform:uppercase; }
+
+    /* ======= CHAPTER PAGE ======= */
+    #chapterPage { display:none; position:relative; z-index:1; }
+
+    .chapter-header {
+      background:linear-gradient(135deg,#1a0040 0%,#0d1b7a 50%,#1a0040 100%);
+      border-bottom:2px solid var(--gold);
+      padding:1.5rem 1rem 1.25rem; text-align:center; overflow:hidden;
+      position:relative;
+    }
+    .chapter-header::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(255,215,0,.03) 20px,rgba(255,215,0,.03) 21px); }
+
+    .back-btn {
+      position:absolute; top:1rem; left:1rem; z-index:10;
+      background:rgba(255,215,0,.12); border:1px solid rgba(255,215,0,.35);
+      color:var(--gold); font-size:12px; font-weight:700; padding:7px 14px;
+      border-radius:8px; cursor:pointer; font-family:'Baloo 2',cursive;
+      transition:all .18s; display:flex; align-items:center; gap:5px;
+      letter-spacing:.5px;
+    }
+    .back-btn:hover { background:rgba(255,215,0,.22); transform:translateX(-2px); }
+
+    /* ——— MAIN PAGE CORNER BUTTONS ——— */
+    .main-corner-btn {
+      position:absolute; top:1rem; z-index:10;
+      font-size:12px; font-weight:700; padding:8px 16px;
+      border-radius:10px; cursor:pointer; font-family:'Baloo 2',cursive;
+      transition:all .2s; display:flex; align-items:center; gap:6px;
+      letter-spacing:.5px; border:none; text-decoration:none;
+    }
+    .main-btn-help {
+      left:1rem;
+      background:rgba(0,229,255,.12); border:1px solid rgba(0,229,255,.35);
+      color:var(--cyan);
+    }
+    .main-btn-help:hover { background:rgba(0,229,255,.22); transform:translateX(-2px); }
+    .main-btn-quiz {
+      right:1rem;
+      background:rgba(255,64,129,.12); border:1px solid rgba(255,64,129,.4);
+      color:var(--pink);
+    }
+    .main-btn-quiz:hover { background:rgba(255,64,129,.22); transform:translateX(2px); }
+
+    /* ——— HELP / DEVELOPER MODAL ——— */
+    #helpModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.88); z-index:2000; overflow-y:auto; backdrop-filter:blur(8px); }
+    .help-box {
+      background:linear-gradient(135deg,#0d0820,#130a28);
+      border:1px solid var(--border); border-radius:20px;
+      max-width:680px; margin:2rem auto; padding:2rem 1.5rem;
+      position:relative;
+    }
+    .help-close {
+      position:absolute; top:14px; right:16px;
+      background:rgba(255,255,255,.08); border:none; color:var(--text-sec);
+      font-size:20px; cursor:pointer; border-radius:8px;
+      width:32px; height:32px; display:flex; align-items:center; justify-content:center;
+      transition:all .18s;
+    }
+    .help-close:hover { background:rgba(255,64,129,.2); color:var(--pink); }
+    .help-title {
+      font-family:'Rajdhani',sans-serif; font-size:24px; font-weight:700;
+      background:linear-gradient(90deg,var(--cyan),var(--purple2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      text-align:center; margin-bottom:1.5rem; letter-spacing:2px;
+    }
+    .help-section { margin-bottom:1.2rem; }
+    .help-section h3 {
+      font-size:13px; font-weight:700; color:var(--gold);
+      letter-spacing:1.5px; text-transform:uppercase;
+      margin-bottom:.6rem; padding-bottom:6px;
+      border-bottom:1px solid var(--border);
+    }
+    .help-row {
+      display:flex; align-items:flex-start; gap:10px;
+      background:rgba(124,77,255,.07); border:1px solid rgba(124,77,255,.15);
+      border-radius:8px; padding:9px 12px; margin-bottom:7px;
+      font-size:13px; line-height:1.6; color:var(--text);
+    }
+    .help-icon { font-size:18px; flex-shrink:0; margin-top:1px; }
+    .help-code {
+      background:rgba(0,0,0,.4); border:1px solid var(--border);
+      border-radius:8px; padding:10px 14px; font-family:'JetBrains Mono',monospace;
+      font-size:12px; color:var(--purple2); margin:8px 0; line-height:1.8;
+      overflow-x:auto;
+    }
+    .help-tag {
+      display:inline-block; font-size:11px; font-weight:700;
+      padding:2px 9px; border-radius:10px; margin:2px 3px;
+      background:rgba(0,229,255,.1); color:var(--cyan); border:1px solid rgba(0,229,255,.25);
+    }
+    .dev-badge {
+      display:inline-flex; align-items:center; gap:5px;
+      background:linear-gradient(135deg,rgba(124,77,255,.2),rgba(0,229,255,.1));
+      border:1px solid rgba(124,77,255,.3); color:var(--purple2);
+      font-size:12px; font-weight:700; padding:4px 12px; border-radius:20px;
+      letter-spacing:1px; margin-bottom:1rem;
+    }
+
+    /* ——— GLOBAL QUIZ MODAL ——— */
+    #globalQuizModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.88); z-index:2000; overflow-y:auto; backdrop-filter:blur(8px); }
+    .gq-box {
+      background:linear-gradient(135deg,#0d0820,#130a28);
+      border:1px solid var(--border); border-radius:20px;
+      max-width:700px; margin:2rem auto; padding:2rem 1.5rem;
+      position:relative;
+    }
+    .gq-close {
+      position:absolute; top:14px; right:16px;
+      background:rgba(255,255,255,.08); border:none; color:var(--text-sec);
+      font-size:20px; cursor:pointer; border-radius:8px;
+      width:32px; height:32px; display:flex; align-items:center; justify-content:center;
+      transition:all .18s;
+    }
+    .gq-close:hover { background:rgba(255,64,129,.2); color:var(--pink); }
+    .gq-title {
+      font-family:'Rajdhani',sans-serif; font-size:24px; font-weight:700;
+      background:linear-gradient(90deg,var(--pink),var(--gold));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      text-align:center; margin-bottom:.5rem; letter-spacing:2px;
+    }
+    .gq-chapter-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:1.2rem; margin-top:1rem; }
+    .gq-tab {
+      padding:7px 16px; border-radius:20px; border:none; cursor:pointer;
+      font-size:12px; font-weight:700; font-family:'Baloo 2',cursive;
+      background:rgba(124,77,255,.15); color:var(--purple2);
+      border:1px solid rgba(124,77,255,.25); transition:all .18s;
+    }
+    .gq-tab.active { background:linear-gradient(135deg,#4a00e0,#8e2de2); color:#fff; border-color:transparent; box-shadow:0 0 14px rgba(124,77,255,.4); }
+    .gq-score-row { display:flex; gap:10px; margin-bottom:.8rem; flex-wrap:wrap; }
+    .gq-stat { flex:1; min-width:65px; background:rgba(13,8,32,.9); border:1px solid var(--border); border-radius:10px; padding:10px; text-align:center; }
+    .gq-num { font-size:22px; font-weight:800; color:var(--gold); font-family:'Rajdhani',sans-serif; }
+    .gq-lbl { font-size:10px; color:var(--text-sec); margin-top:1px; }
+    .gq-prog-wrap { background:var(--border); border-radius:20px; height:5px; margin-bottom:1rem; overflow:hidden; }
+    .gq-prog-fill { background:linear-gradient(90deg,var(--pink),var(--gold)); height:5px; border-radius:20px; transition:width .4s; box-shadow:0 0 8px rgba(255,64,129,.5); }
+    .gq-question { font-size:15px; font-weight:700; color:var(--text); margin-bottom:1rem; line-height:1.6; }
+    .gq-opts { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .gq-opt {
+      background:rgba(13,8,32,.9); border:1px solid var(--border);
+      border-radius:10px; padding:11px 13px; cursor:pointer;
+      font-size:13px; font-family:'JetBrains Mono',monospace;
+      color:var(--text); transition:all .18s; text-align:left;
+    }
+    .gq-opt:hover { border-color:var(--purple); background:rgba(124,77,255,.1); }
+    .gq-opt.correct { background:rgba(0,230,118,.15)!important; border-color:var(--green)!important; color:var(--green)!important; }
+    .gq-opt.wrong { background:rgba(255,23,68,.12)!important; border-color:var(--red)!important; color:var(--red)!important; }
+    .gq-exp { background:rgba(0,229,255,.07); border:1px solid rgba(0,229,255,.2); border-radius:10px; padding:12px; margin-top:12px; font-size:13px; line-height:1.6; color:var(--cyan); display:none; }
+    .gq-exp.show { display:block; animation:fadeIn .25s ease; }
+    .gq-nav { display:flex; gap:10px; margin-top:1rem; }
+    .add-q-section { margin-top:1.5rem; border-top:1px solid var(--border); padding-top:1.2rem; }
+    .add-q-title { font-size:13px; font-weight:700; color:var(--gold); letter-spacing:1px; text-transform:uppercase; margin-bottom:.8rem; }
+    .add-q-form { display:flex; flex-direction:column; gap:9px; }
+    .add-q-input {
+      background:rgba(0,0,0,.4); border:1px solid var(--border);
+      border-radius:8px; padding:9px 12px;
+      color:var(--text); font-family:'Baloo 2',cursive; font-size:13px;
+      transition:border-color .18s; outline:none;
+      user-select:text !important; -webkit-user-select:text !important;
+    }
+    .add-q-input:focus { border-color:rgba(124,77,255,.6); }
+    .add-q-opts-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .ans-select {
+      background:rgba(0,0,0,.4); border:1px solid var(--border);
+      border-radius:8px; padding:9px 12px;
+      color:var(--text); font-family:'Baloo 2',cursive; font-size:13px;
+      outline:none; cursor:pointer;
+    }
+    .save-q-btn {
+      background:linear-gradient(135deg,#4a00e0,#8e2de2);
+      border:none; color:#fff; font-weight:700; font-family:'Baloo 2',cursive;
+      font-size:13px; padding:10px 22px; border-radius:10px; cursor:pointer;
+      transition:all .18s; box-shadow:0 4px 16px rgba(124,77,255,.4);
+      align-self:flex-start;
+    }
+    .save-q-btn:hover { box-shadow:0 6px 20px rgba(124,77,255,.6); transform:translateY(-1px); }
+    .q-count-badge {
+      background:rgba(255,64,129,.15); border:1px solid rgba(255,64,129,.3);
+      color:var(--pink); font-size:11px; font-weight:700;
+      padding:3px 10px; border-radius:10px; margin-left:8px;
+    }
+
+    .chapter-header .crown { font-size:44px; line-height:1; margin-bottom:6px; animation:floatCrown 3s ease-in-out infinite; display:block; }
+    @keyframes floatCrown { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .chapter-header h1 { font-family:'Rajdhani',sans-serif; font-size:28px; font-weight:700; background:linear-gradient(90deg,var(--gold),var(--cyan),var(--gold2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; letter-spacing:2px; margin-bottom:4px; }
+    .ch-badge-row { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:8px; }
+    .ch-badge { font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; letter-spacing:1px; }
+    .ch-badge.g { background:rgba(255,215,0,.12); border:1px solid rgba(255,215,0,.4); color:var(--gold); }
+    .ch-badge.c { background:rgba(0,229,255,.1); border:1px solid rgba(0,229,255,.4); color:var(--cyan); }
+    .ch-badge.p { background:rgba(255,64,129,.1); border:1px solid rgba(255,64,129,.4); color:var(--pink); }
+    .ch-badge.gr { background:rgba(0,230,118,.1); border:1px solid rgba(0,230,118,.4); color:var(--green); }
+
+    .container { max-width:1040px; margin:0 auto; padding:1.25rem .75rem 3rem; position:relative; z-index:1; }
+    .nav { display:flex; gap:5px; flex-wrap:wrap; background:rgba(13,8,32,.95); border-radius:14px; padding:8px; border:1px solid var(--border); margin-bottom:1.25rem; backdrop-filter:blur(12px); }
+    .nav-btn { flex:1; min-width:90px; padding:9px 8px; border-radius:8px; border:none; background:transparent; cursor:pointer; font-size:12px; font-weight:700; font-family:'Baloo 2',cursive; color:var(--text-sec); transition:all .18s; }
+    .nav-btn:hover { background:rgba(124,77,255,.2); color:var(--purple2); }
+    .nav-btn.active { background:linear-gradient(135deg,#4a00e0,#8e2de2); color:#fff; box-shadow:0 0 16px rgba(124,77,255,.5); }
+    .section { display:none; }
+    .section.active { display:block; animation:fadeIn .25s ease; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+    .card { background:linear-gradient(135deg,#0d0820,#130a28); border-radius:14px; border:1px solid var(--border); padding:1.25rem; margin-bottom:1rem; position:relative; overflow:hidden; }
+    .card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),var(--pink),transparent); }
+    .card-title { font-size:15px; font-weight:800; background:linear-gradient(90deg,var(--gold),var(--gold2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:1rem; padding-bottom:10px; border-bottom:1px solid var(--border); }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th { background:linear-gradient(135deg,#1a0040,#2a0060); color:var(--gold); font-weight:700; padding:8px 5px; text-align:center; border:1px solid var(--border); white-space:nowrap; }
+    td { padding:7px 4px; text-align:center; border:1px solid rgba(42,31,74,.5); white-space:nowrap; font-size:12px; font-family:'JetBrains Mono',monospace; transition:all .2s; }
+    tr:nth-child(even) td { background:rgba(124,77,255,.05); }
+    td:hover { background:rgba(255,215,0,.1)!important; color:var(--gold); }
+    .ud { color:var(--red); font-weight:700; }
+    .fgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:12px; }
+    .fbox { background:linear-gradient(135deg,#0d0820,#0f0a25); border-radius:12px; border:1px solid var(--border); padding:1.1rem; transition:transform .2s,box-shadow .2s; }
+    .fbox:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(124,77,255,.2); }
+    .fbox h3 { font-size:13px; font-weight:700; color:var(--cyan); margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+    .frow { margin-bottom:7px; }
+    .fml { display:inline-block; background:rgba(124,77,255,.15); color:var(--purple2); font-size:12px; font-weight:600; padding:4px 9px; border-radius:6px; font-family:'JetBrains Mono',monospace; border:1px solid rgba(124,77,255,.2); cursor:pointer; transition:all .15s; }
+    .fml:hover { background:rgba(124,77,255,.3); color:#fff; }
+    .fml2 { display:inline-block; background:rgba(0,230,118,.12); color:var(--green); font-size:12px; font-weight:600; padding:4px 9px; border-radius:6px; font-family:'JetBrains Mono',monospace; border:1px solid rgba(0,230,118,.2); }
+    .fml3 { display:inline-block; background:rgba(255,160,0,.12); color:#FFA500; font-size:12px; font-weight:600; padding:4px 9px; border-radius:6px; font-family:'JetBrains Mono',monospace; border:1px solid rgba(255,160,0,.2); }
+    .num-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:8px; }
+    .num-item { background:rgba(13,8,32,.9); border:1px solid var(--border); border-radius:10px; padding:10px 12px; display:flex; align-items:flex-start; gap:10px; cursor:pointer; transition:all .2s; position:relative; overflow:hidden; }
+    .num-item:hover { border-color:var(--gold); box-shadow:0 0 16px rgba(255,215,0,.2); transform:scale(1.01); }
+    .num-badge { background:linear-gradient(135deg,#4a00e0,#8e2de2); color:#fff; font-size:11px; font-weight:700; border-radius:6px; min-width:26px; height:26px; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 0 8px rgba(124,77,255,.4); }
+    .num-text { font-size:12.5px; font-family:'JetBrains Mono',monospace; color:var(--text); line-height:1.7; }
+    .graph-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+    .graph-card { background:linear-gradient(135deg,#0d0820,#0f0a25); border-radius:14px; border:1px solid var(--border); padding:1rem; transition:transform .2s,box-shadow .2s; cursor:pointer; }
+    .graph-card:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(0,229,255,.15); }
+    .graph-title { font-size:14px; font-weight:800; text-align:center; margin-bottom:8px; }
+    .graph-canvas { display:block; width:100%; border-radius:8px; background:#040210; border:1px solid rgba(42,31,74,.6); }
+    .graph-info { margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; }
+    .graph-tag { background:rgba(0,229,255,.1); color:var(--cyan); font-size:11px; padding:2px 8px; border-radius:10px; font-weight:600; border:1px solid rgba(0,229,255,.2); }
+    .graph-tag.gold { background:rgba(255,215,0,.1); color:var(--gold); border-color:rgba(255,215,0,.2); }
+    .graph-tag.pink { background:rgba(255,64,129,.1); color:var(--pink); border-color:rgba(255,64,129,.2); }
+    .dr-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; }
+    .dr-card { background:linear-gradient(135deg,#0d0820,#0f0a25); border-radius:12px; border:1px solid var(--border); overflow:hidden; }
+    .dr-header { padding:10px 14px; font-weight:800; font-size:13px; display:flex; align-items:center; gap:8px; }
+    .dr-header.normal { background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(124,77,255,.1)); color:var(--cyan); border-bottom:1px solid var(--border); }
+    .dr-header.inverse { background:linear-gradient(135deg,rgba(255,215,0,.15),rgba(255,64,129,.1)); color:var(--gold); border-bottom:1px solid var(--border); }
+    .dr-table { width:100%; border-collapse:collapse; }
+    .dr-table th { background:rgba(13,8,32,.8); color:var(--text-sec); font-size:11px; padding:7px 10px; text-align:left; border-bottom:1px solid var(--border); font-weight:700; letter-spacing:.5px; }
+    .dr-table td { padding:8px 10px; font-size:12.5px; font-family:'JetBrains Mono',monospace; border-bottom:1px solid rgba(42,31,74,.3); }
+    .dr-table tr:last-child td { border-bottom:none; }
+    .dr-table tr:nth-child(even) td { background:rgba(124,77,255,.04); }
+    .dr-fn { color:var(--purple2); font-weight:700; }
+    .dr-domain { color:#7DF9AA; }
+    .dr-range { color:var(--gold2); }
+    .score-row { display:flex; gap:10px; margin-bottom:1rem; flex-wrap:wrap; }
+    .score-stat { flex:1; min-width:70px; background:rgba(13,8,32,.9); border:1px solid var(--border); border-radius:10px; padding:12px; text-align:center; }
+    .score-num { font-size:24px; font-weight:800; color:var(--gold); font-family:'Rajdhani',sans-serif; }
+    .score-lbl { font-size:11px; color:var(--text-sec); margin-top:2px; }
+    .prog-wrap { background:var(--border); border-radius:20px; height:6px; margin-bottom:1.25rem; overflow:hidden; }
+    .prog-fill { background:linear-gradient(90deg,var(--purple),var(--cyan)); height:6px; border-radius:20px; transition:width .4s; box-shadow:0 0 8px rgba(0,229,255,.6); }
+    .quiz-q { font-size:15px; font-weight:700; color:var(--text); margin-bottom:1.25rem; line-height:1.6; }
+    .opts { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .opt { background:rgba(13,8,32,.9); border:1px solid var(--border); border-radius:10px; padding:11px 13px; cursor:pointer; font-size:13px; font-family:'JetBrains Mono',monospace; color:var(--text); transition:all .18s; text-align:left; }
+    .opt:hover { border-color:var(--purple); background:rgba(124,77,255,.1); }
+    .opt.correct { background:rgba(0,230,118,.15)!important; border-color:var(--green)!important; color:var(--green)!important; }
+    .opt.wrong { background:rgba(255,23,68,.12)!important; border-color:var(--red)!important; color:var(--red)!important; }
+    .exp-box { background:rgba(0,229,255,.07); border:1px solid rgba(0,229,255,.2); border-radius:10px; padding:12px; margin-top:12px; font-size:13px; line-height:1.6; color:var(--cyan); display:none; }
+    .exp-box.show { display:block; animation:fadeIn .25s ease; }
+    .quiz-nav { display:flex; gap:10px; margin-top:1.1rem; }
+    .btn { padding:10px 22px; border-radius:10px; border:none; cursor:pointer; font-weight:700; font-family:'Baloo 2',cursive; font-size:13px; transition:all .18s; }
+    .btn-primary { background:linear-gradient(135deg,#4a00e0,#8e2de2); color:#fff; box-shadow:0 4px 16px rgba(124,77,255,.4); }
+    .btn-primary:hover { box-shadow:0 6px 20px rgba(124,77,255,.6); transform:translateY(-1px); }
+    .btn-ghost { background:rgba(124,77,255,.1); color:var(--purple2); border:1px solid rgba(124,77,255,.3); }
+    .btn-ghost:hover { background:rgba(124,77,255,.2); }
+    /* ——— MODAL ——— */
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:1000; overflow-y:auto; backdrop-filter:blur(6px); }
+    .modal-box { background:linear-gradient(135deg,#0d0820,#130a28); border:1px solid var(--border); border-radius:20px; max-width:720px; margin:2rem auto; padding:1.5rem; position:relative; }
+    .modal-close { position:absolute; top:12px; right:14px; background:rgba(255,255,255,.1); border:none; color:var(--text-sec); font-size:20px; cursor:pointer; border-radius:6px; width:30px; height:30px; display:flex; align-items:center; justify-content:center; transition:all .18s; }
+    .modal-close:hover { background:rgba(255,64,129,.2); color:var(--pink); }
+    .modal-title { font-family:'Rajdhani',sans-serif; font-size:22px; font-weight:700; margin-bottom:1rem; text-align:center; }
+    #modalCanvas { display:block; margin:0 auto 1rem; border-radius:10px; max-width:100%; }
+    #modalInfo { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:1rem; }
+    #modalFormulas { margin-top:8px; }
+    /* ======= LANDING PAGE ======= */
+    #landingPage { position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:2.5rem 1rem 3rem; }
+    .landing-header { text-align:center; margin-bottom:2.5rem; }
+    .landing-icon { font-size:60px; display:block; animation:floatIcon 3s ease-in-out infinite; margin-bottom:12px; }
+    .landing-header h1 {
+      font-family:'Rajdhani',sans-serif; font-size:42px; font-weight:700;
+      background:linear-gradient(90deg,var(--gold),var(--cyan),var(--gold2),var(--pink));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      letter-spacing:3px; margin-bottom:8px;
+    }
+    .landing-header .landing-sub {
+      color:var(--text-sec); font-size:13px; font-weight:600; letter-spacing:2px;
+      text-transform:uppercase; margin-bottom:16px;
+    }
+    .landing-select-label {
+      font-family:'Rajdhani',sans-serif; font-size:22px; font-weight:700;
+      color:var(--text); letter-spacing:2px; text-align:center;
+      margin-bottom:2rem; display:flex; align-items:center; gap:12px; justify-content:center;
+    }
+    .landing-select-label::before, .landing-select-label::after { content:''; flex:1; max-width:80px; height:1px; background:linear-gradient(90deg,transparent,var(--border)); }
+    .landing-select-label::after { background:linear-gradient(90deg,var(--border),transparent); }
+    /* ——— CLASS CARDS GRID ——— */
+    .class-section { width:100%; max-width:1100px; margin-bottom:2rem; }
+    .class-section-title {
+      font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:700;
+      color:var(--text-sec); letter-spacing:3px; text-transform:uppercase;
+      margin-bottom:14px; display:flex; align-items:center; gap:10px;
+    }
+    .class-section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+    .class-cards { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
+    .class-card {
+      flex:1; min-width:150px; max-width:200px;
+      background:linear-gradient(135deg,#0d0820,#130a28);
+      border-radius:18px; border:1px solid var(--border);
+      padding:1.4rem 1rem 1.2rem; cursor:pointer; position:relative; overflow:hidden;
+      transition:all .25s ease; text-align:center;
+    }
+    .class-cards.senior .class-card { min-width:220px; max-width:300px; padding:1.8rem 1.4rem 1.5rem; }
+    .class-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; opacity:.9; }
+    /* Per-class accent colors */
+    .class-card.c6::before  { background:linear-gradient(90deg,#FF6E6E,#FF4081); }
+    .class-card.c7::before  { background:linear-gradient(90deg,#FFA500,#FFD700); }
+    .class-card.c8::before  { background:linear-gradient(90deg,#00E676,#00BCD4); }
+    .class-card.c9::before  { background:linear-gradient(90deg,#B388FF,#7C4DFF); }
+    .class-card.c10::before { background:linear-gradient(90deg,#00E5FF,#0091EA); }
+    .class-card.c11::before { background:linear-gradient(90deg,var(--cyan),var(--purple2)); }
+    .class-card.c12::before { background:linear-gradient(90deg,var(--gold),var(--gold2)); }
+    .class-card:hover { transform:translateY(-5px); }
+    .class-card.c6:hover  { box-shadow:0 14px 36px rgba(255,64,129,.22); border-color:rgba(255,64,129,.35); }
+    .class-card.c7:hover  { box-shadow:0 14px 36px rgba(255,165,0,.22); border-color:rgba(255,165,0,.35); }
+    .class-card.c8:hover  { box-shadow:0 14px 36px rgba(0,230,118,.22); border-color:rgba(0,230,118,.35); }
+    .class-card.c9:hover  { box-shadow:0 14px 36px rgba(124,77,255,.22); border-color:rgba(124,77,255,.35); }
+    .class-card.c10:hover { box-shadow:0 14px 36px rgba(0,229,255,.22); border-color:rgba(0,229,255,.35); }
+    .class-card.c11:hover { box-shadow:0 14px 36px rgba(0,229,255,.2); border-color:rgba(0,229,255,.35); }
+    .class-card.c12:hover { box-shadow:0 14px 36px rgba(255,215,0,.2); border-color:rgba(255,215,0,.35); }
+    .class-num {
+      font-family:'Rajdhani',sans-serif; font-size:52px; font-weight:700; line-height:1;
+      display:block; margin-bottom:4px;
+    }
+    .class-cards.senior .class-num { font-size:62px; margin-bottom:6px; }
+    .class-card.c6  .class-num { background:linear-gradient(135deg,#FF6E6E,#FF4081); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .class-card.c7  .class-num { background:linear-gradient(135deg,#FFA500,#FFD700); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .class-card.c8  .class-num { background:linear-gradient(135deg,#00E676,#00BCD4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .class-card.c9  .class-num { background:linear-gradient(135deg,#B388FF,#7C4DFF); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .class-card.c10 .class-num { background:linear-gradient(135deg,#00E5FF,#0091EA); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .class-card.c11 .class-num { background:linear-gradient(135deg,var(--cyan),var(--purple2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .class-card.c12 .class-num { background:linear-gradient(135deg,var(--gold),var(--gold2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .class-label { font-family:'Rajdhani',sans-serif; font-size:15px; font-weight:700; color:var(--text); letter-spacing:2px; margin-bottom:8px; }
+    .class-cards.senior .class-label { font-size:17px; margin-bottom:10px; }
+    .class-desc { font-size:11px; color:var(--text-sec); line-height:1.55; margin-bottom:12px; }
+    .class-topics { display:flex; gap:5px; flex-wrap:wrap; justify-content:center; margin-bottom:12px; }
+    .class-topic { font-size:9px; font-weight:700; padding:2px 7px; border-radius:8px; background:rgba(124,77,255,.12); color:var(--purple2); border:1px solid rgba(124,77,255,.2); letter-spacing:.4px; }
+    .class-card.c6  .class-topic { background:rgba(255,64,129,.1); color:#FF6E6E; border-color:rgba(255,64,129,.25); }
+    .class-card.c7  .class-topic { background:rgba(255,165,0,.1); color:#FFD700; border-color:rgba(255,165,0,.25); }
+    .class-card.c8  .class-topic { background:rgba(0,230,118,.1); color:#00E676; border-color:rgba(0,230,118,.25); }
+    .class-card.c9  .class-topic { background:rgba(124,77,255,.1); color:#B388FF; border-color:rgba(124,77,255,.25); }
+    .class-card.c10 .class-topic { background:rgba(0,229,255,.1); color:#00E5FF; border-color:rgba(0,229,255,.25); }
+    .class-card.c11 .class-topic { background:rgba(0,229,255,.1); color:var(--cyan); border-color:rgba(0,229,255,.2); }
+    .class-card.c12 .class-topic { background:rgba(255,215,0,.1); color:var(--gold); border-color:rgba(255,215,0,.2); }
+    .class-cta { display:inline-block; font-size:11px; font-weight:700; padding:7px 16px; border-radius:9px; letter-spacing:.8px; transition:all .2s; }
+    .class-cards.senior .class-cta { font-size:12px; padding:8px 20px; }
+    .class-card.c6  .class-cta { background:rgba(255,64,129,.12); border:1px solid rgba(255,64,129,.35); color:#FF6E6E; }
+    .class-card.c7  .class-cta { background:rgba(255,165,0,.12); border:1px solid rgba(255,165,0,.35); color:#FFD700; }
+    .class-card.c8  .class-cta { background:rgba(0,230,118,.12); border:1px solid rgba(0,230,118,.35); color:#00E676; }
+    .class-card.c9  .class-cta { background:rgba(124,77,255,.12); border:1px solid rgba(124,77,255,.35); color:#B388FF; }
+    .class-card.c10 .class-cta { background:rgba(0,229,255,.12); border:1px solid rgba(0,229,255,.35); color:#00E5FF; }
+    .class-card.c11 .class-cta { background:rgba(0,229,255,.12); border:1px solid rgba(0,229,255,.35); color:var(--cyan); }
+    .class-card.c12 .class-cta { background:rgba(255,215,0,.12); border:1px solid rgba(255,215,0,.35); color:var(--gold); }
+    .class-card:hover .class-cta { transform:scale(1.04); }
+    .class-card.coming { opacity:.7; }
+    .class-card.coming:hover { transform:translateY(-2px); }
+    .class-card.coming .class-cta { opacity:.6; }
+    .landing-footer { margin-top:2rem; text-align:center; font-size:12px; color:var(--text-sec); letter-spacing:.5px; }
+
+    /* ——— TOOLTIP ——— */
+    .tooltip-wrap { position:relative; display:inline-block; }
+    .tooltip-tip { visibility:hidden; opacity:0; background:#1a0f3a; border:1px solid var(--border); color:var(--text); font-size:12px; font-family:'JetBrains Mono',monospace; border-radius:8px; padding:8px 12px; position:absolute; z-index:100; bottom:130%; left:50%; transform:translateX(-50%); white-space:nowrap; transition:opacity .2s; pointer-events:none; box-shadow:0 4px 16px rgba(0,0,0,.5); }
+    .tooltip-wrap:hover .tooltip-tip { visibility:visible; opacity:1; }
+  </style>
+</head>
+<body>
+
+<!-- ==================== LANDING PAGE ==================== -->
+<div id="landingPage">
+  <div class="landing-header">
+    <span class="landing-icon">📐</span>
+    <h1>MATH IIT JEE</h1>
+    <div class="landing-sub">Complete Interactive Study Guide • NCERT Aligned</div>
+    <div class="badge-row">
+      <span class="badge g">⚡ IIT JEE MAINS</span>
+      <span class="badge c">🎯 IIT JEE ADVANCED</span>
+      <span class="badge p">📊 NCERT ALIGNED</span>
+    </div>
+  </div>
+
+  <div class="landing-select-label">SELECT YOUR CLASS</div>
+
+  <!-- Classes 6–10 -->
+  <div class="class-section">
+    <div class="class-section-title">🏫 Middle & High School</div>
+    <div class="class-cards">
+
+      <div class="class-card c6 coming" onclick="selectClass(6)">
+        <span class="class-num">6</span>
+        <div class="class-label">CLASS VI</div>
+        <div class="class-desc">Integers, fractions, basic geometry, data handling.</div>
+        <div class="class-topics">
+          <span class="class-topic">Integers</span>
+          <span class="class-topic">Fractions</span>
+          <span class="class-topic">Geometry</span>
+        </div>
+        <span class="class-cta">🔒 Coming Soon</span>
+      </div>
+
+      <div class="class-card c7 coming" onclick="selectClass(7)">
+        <span class="class-num">7</span>
+        <div class="class-label">CLASS VII</div>
+        <div class="class-desc">Rational numbers, algebraic expressions, triangles.</div>
+        <div class="class-topics">
+          <span class="class-topic">Algebra</span>
+          <span class="class-topic">Triangles</span>
+          <span class="class-topic">Ratio</span>
+        </div>
+        <span class="class-cta">🔒 Coming Soon</span>
+      </div>
+
+      <div class="class-card c8 coming" onclick="selectClass(8)">
+        <span class="class-num">8</span>
+        <div class="class-label">CLASS VIII</div>
+        <div class="class-desc">Linear equations, quadrilaterals, exponents, mensuration.</div>
+        <div class="class-topics">
+          <span class="class-topic">Equations</span>
+          <span class="class-topic">Mensuration</span>
+          <span class="class-topic">Exponents</span>
+        </div>
+        <span class="class-cta">🔒 Coming Soon</span>
+      </div>
+
+      <div class="class-card c9 coming" onclick="selectClass(9)">
+        <span class="class-num">9</span>
+        <div class="class-label">CLASS IX</div>
+        <div class="class-desc">Number systems, polynomials, coordinate geometry, triangles.</div>
+        <div class="class-topics">
+          <span class="class-topic">Polynomials</span>
+          <span class="class-topic">Geometry</span>
+          <span class="class-topic">Statistics</span>
+        </div>
+        <span class="class-cta">🔒 Coming Soon</span>
+      </div>
+
+      <div class="class-card c10 coming" onclick="selectClass(10)">
+        <span class="class-num">10</span>
+        <div class="class-label">CLASS X</div>
+        <div class="class-desc">Real numbers, quadratics, trigonometry intro, circles.</div>
+        <div class="class-topics">
+          <span class="class-topic">Quadratics</span>
+          <span class="class-topic">Trig Basics</span>
+          <span class="class-topic">Circles</span>
+        </div>
+        <span class="class-cta">🔒 Coming Soon</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Classes 11–12 -->
+  <div class="class-section">
+    <div class="class-section-title">🎯 IIT JEE Preparation</div>
+    <div class="class-cards senior">
+
+      <div class="class-card c11 coming" onclick="selectClass(11)">
+        <span class="class-num">11</span>
+        <div class="class-label">CLASS XI</div>
+        <div class="class-desc">Foundation topics — Sets, Algebra, Coordinate Geometry, Calculus basics, Statistics.</div>
+        <div class="class-topics">
+          <span class="class-topic">Sets & Functions</span>
+          <span class="class-topic">Algebra</span>
+          <span class="class-topic">Coord. Geometry</span>
+          <span class="class-topic">Limits</span>
+          <span class="class-topic">Statistics</span>
+        </div>
+        <span class="class-cta">🔒 Coming Soon</span>
+      </div>
+
+      <div class="class-card c12" onclick="selectClass(12)">
+        <span class="class-num">12</span>
+        <div class="class-label">CLASS XII</div>
+        <div class="class-desc">Advanced IIT JEE topics — Trigonometry, Calculus, Vectors, 3D Geometry, Matrices.</div>
+        <div class="class-topics">
+          <span class="class-topic">Trigonometry ✅</span>
+          <span class="class-topic">Calculus</span>
+          <span class="class-topic">Vectors & 3D</span>
+          <span class="class-topic">Matrices</span>
+          <span class="class-topic">Probability</span>
+        </div>
+        <span class="class-cta">▶ Enter Class 12</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="landing-footer">Made with 💜 for IIT JEE Aspirants</div>
+</div>
+
+<!-- ==================== MAIN PAGE ==================== -->
+<div id="mainPage" style="display:none;">
+  <header class="main-header" style="position:relative;">
+    <button class="main-corner-btn main-btn-help" onclick="openHelpModal()">🛠️ Help / Dev</button>
+    <button class="main-corner-btn main-btn-quiz" onclick="openGlobalQuiz()">🏆 Quick Quiz</button>
+    <span class="sigma-icon">📐</span>
+    <h1>MATH IIT JEE</h1>
+    <div class="subtitle">Class 12 — Complete Study Guide</div>
+    <div class="badge-row">
+      <span class="badge g">⚡ IIT JEE MAINS</span>
+      <span class="badge c">🎯 IIT JEE ADVANCED</span>
+      <span class="badge p">📊 NCERT ALIGNED</span>
+    </div>
+    <div style="margin-top:12px;">
+      <button onclick="goToLanding()" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:var(--text-sec);font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;cursor:pointer;font-family:'Baloo 2',cursive;letter-spacing:1px;transition:all .2s;" onmouseover="this.style.background='rgba(255,255,255,.14)'" onmouseout="this.style.background='rgba(255,255,255,.07)'">← Change Class</button>
+    </div>
+  </header>
+
+  <div class="main-container">
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-num">12</span>
+        <span class="stat-lbl">Chapters</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" style="color:var(--cyan)">200+</span>
+        <span class="stat-lbl">Formulas</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" style="color:var(--pink)">100+</span>
+        <span class="stat-lbl">Quiz Qs</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" style="color:var(--green)">2</span>
+        <span class="stat-lbl">Ready Now</span>
+      </div>
+    </div>
+
+    <!-- Chapters -->
+    <div class="section-label">📚 Chapters — Select to Study</div>
+
+    <div class="chapters-grid">
+
+      <!-- Trigonometry — AVAILABLE -->
+      <div class="chapter-card available" onclick="openChapter('trig')" style="--accent-color:linear-gradient(90deg,var(--gold),var(--cyan));--glow-color:rgba(255,215,0,.25);">
+        <span class="ch-icon">👑</span>
+        <div class="ch-name">Trigonometry</div>
+        <div class="ch-desc">Ratios, identities, inverse functions, graphs, domain-range, and 33 key formulas.</div>
+        <div class="ch-tags">
+          <span class="ch-tag">Basics</span>
+          <span class="ch-tag">Identities</span>
+          <span class="ch-tag">Graphs</span>
+          <span class="ch-tag">Inverse</span>
+          <span class="ch-tag">Quiz</span>
+        </div>
+        <div class="ch-footer">
+          <span class="ch-status ready">✅ READY</span>
+          <span class="ch-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- Algebra -->
+      <div class="chapter-card coming-soon">
+        <span class="ch-icon">🔢</span>
+        <div class="ch-name">Algebra</div>
+        <div class="ch-desc">Quadratic equations, progressions, binomial theorem, permutations & combinations.</div>
+        <div class="ch-tags">
+          <span class="ch-tag">Quadratics</span>
+          <span class="ch-tag">AP/GP/HP</span>
+          <span class="ch-tag">Binomial</span>
+        </div>
+        <div class="ch-footer">
+          <span class="ch-status soon">🔒 COMING SOON</span>
+        </div>
+      </div>
+
+      <!-- Calculus -->
+      <div class="chapter-card coming-soon">
+        <span class="ch-icon">∫</span>
+        <div class="ch-name">Calculus</div>
+        <div class="ch-desc">Limits, continuity, differentiation, integration, differential equations.</div>
+        <div class="ch-tags">
+          <span class="ch-tag">Limits</span>
+          <span class="ch-tag">Derivatives</span>
+          <span class="ch-tag">Integration</span>
+        </div>
+        <div class="ch-footer">
+          <span class="ch-status soon">🔒 COMING SOON</span>
+        </div>
+      </div>
+
+      <!-- Coordinate Geometry -->
+      <div class="chapter-card coming-soon">
+        <span class="ch-icon">📈</span>
+        <div class="ch-name">Coordinate Geometry</div>
+        <div class="ch-desc">Straight lines, circles, parabola, ellipse, hyperbola.</div>
+        <div class="ch-tags">
+          <span class="ch-tag">Lines</span>
+          <span class="ch-tag">Conics</span>
+          <span class="ch-tag">Circles</span>
+        </div>
+        <div class="ch-footer">
+          <span class="ch-status soon">🔒 COMING SOON</span>
+        </div>
+      </div>
+
+      <!-- Vectors & 3D -->
+      <div class="chapter-card coming-soon">
+        <span class="ch-icon">🧭</span>
+        <div class="ch-name">Vectors & 3D Geometry</div>
+        <div class="ch-desc">Dot product, cross product, lines and planes in 3D.</div>
+        <div class="ch-tags">
+          <span class="ch-tag">Vectors</span>
+          <span class="ch-tag">3D Lines</span>
+          <span class="ch-tag">Planes</span>
+        </div>
+        <div class="ch-footer">
+          <span class="ch-status soon">🔒 COMING SOON</span>
+        </div>
+      </div>
+
+      <!-- Matrices & Determinants -->
+      <div class="chapter-card coming-soon">
+        <span class="ch-icon">🔲</span>
+        <div class="ch-name">Matrices & Determinants</div>
+        <div class="ch-desc">Matrix operations, inverse, Cramer's rule, systems of equations.</div>
+        <div class="ch-tags">
+          <span class="ch-tag">Matrices</span>
+          <span class="ch-tag">Determinants</span>
+          <span class="ch-tag">Cramer</span>
+        </div>
+        <div class="ch-footer">
+          <span class="ch-status soon">🔒 COMING SOON</span>
+        </div>
+      </div>
+
+      <!-- Probability & Statistics -->
+      <div class="chapter-card coming-soon">
+        <span class="ch-icon">🎲</span>
+        <div class="ch-name">Probability & Statistics</div>
+        <div class="ch-desc">Bayes theorem, distributions, mean, variance, standard deviation.</div>
+        <div class="ch-tags">
+          <span class="ch-tag">Probability</span>
+          <span class="ch-tag">Bayes</span>
+          <span class="ch-tag">Distributions</span>
+        </div>
+        <div class="ch-footer">
+          <span class="ch-status soon">🔒 COMING SOON</span>
+        </div>
+      </div>
+
+      <!-- Complex Numbers -->
+      <div class="chapter-card coming-soon">
+        <span class="ch-icon">ℂ</span>
+        <div class="ch-name">Complex Numbers</div>
+        <div class="ch-desc">Argand plane, modulus-argument, De Moivre's theorem, roots of unity.</div>
+        <div class="ch-tags">
+          <span class="ch-tag">Argand</span>
+          <span class="ch-tag">De Moivre</span>
+          <span class="ch-tag">Roots</span>
+        </div>
+        <div class="ch-footer">
+          <span class="ch-status soon">🔒 COMING SOON</span>
+        </div>
+      </div>
+
+      <!-- Relations & Functions -->
+      <div class="chapter-card available" onclick="openChapter('rf')" style="--accent-color:linear-gradient(90deg,var(--pink),var(--purple2));--glow-color:rgba(255,64,129,.22);">
+        <span class="ch-icon">🗂️</span>
+        <div class="ch-name">Relations & Functions</div>
+        <div class="ch-desc">Types of relations, function types, composition, inverse functions, domain & range.</div>
+        <div class="ch-tags">
+          <span class="ch-tag">Relations</span>
+          <span class="ch-tag">Functions</span>
+          <span class="ch-tag">Domain/Range</span>
+          <span class="ch-tag">Composition</span>
+          <span class="ch-tag">Quiz</span>
+        </div>
+        <div class="ch-footer">
+          <span class="ch-status ready">✅ READY</span>
+          <span class="ch-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- Logarithms & Exponents -->
+      <div class="chapter-card coming-soon">
+        <span class="ch-icon">🔭</span>
+        <div class="ch-name">Logarithms & Exponents</div>
+        <div class="ch-desc">Log laws, change of base, exponential equations and inequalities.</div>
+        <div class="ch-tags">
+          <span class="ch-tag">Log Laws</span>
+          <span class="ch-tag">Exponents</span>
+          <span class="ch-tag">Inequalities</span>
+        </div>
+        <div class="ch-footer">
+          <span class="ch-status soon">🔒 COMING SOON</span>
+        </div>
+      </div>
+
+      <!-- Sequences & Series -->
+      <div class="chapter-card coming-soon">
+        <span class="ch-icon">∑</span>
+        <div class="ch-name">Sequences & Series</div>
+        <div class="ch-desc">Arithmetic, geometric, harmonic means, sum of special series.</div>
+        <div class="ch-tags">
+          <span class="ch-tag">AP</span>
+          <span class="ch-tag">GP</span>
+          <span class="ch-tag">Special Series</span>
+        </div>
+        <div class="ch-footer">
+          <span class="ch-status soon">🔒 COMING SOON</span>
+        </div>
+      </div>
+
+      <!-- Mathematical Reasoning -->
+      <div class="chapter-card coming-soon">
+        <span class="ch-icon">🧠</span>
+        <div class="ch-name">Mathematical Reasoning</div>
+        <div class="ch-desc">Statements, connectives, truth tables, contrapositive, mathematical induction.</div>
+        <div class="ch-tags">
+          <span class="ch-tag">Logic</span>
+          <span class="ch-tag">Induction</span>
+          <span class="ch-tag">Truth Tables</span>
+        </div>
+        <div class="ch-footer">
+          <span class="ch-status soon">🔒 COMING SOON</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CHAPTER PAGE ==================== -->
+<div id="chapterPage">
+
+  <!-- ——— TRIGONOMETRY ——— -->
+  <div id="trigContent">
+    <header class="chapter-header">
+      <button class="back-btn" onclick="goHome()">← Back</button>
+      <span class="crown">👑</span>
+      <h1>TRIGONOMETRY KING</h1>
+      <div class="ch-badge-row">
+        <span class="ch-badge g">⚡ IIT JEE MAINS</span>
+        <span class="ch-badge c">🎯 ADVANCED</span>
+        <span class="ch-badge p">🧠 33 FORMULAS</span>
+        <span class="ch-badge gr">📊 GRAPHS</span>
+      </div>
+    </header>
+
+    <div class="container">
+      <nav class="nav">
+        <button class="nav-btn active" onclick="showTab('basics')">📐 Basics</button>
+        <button class="nav-btn" onclick="showTab('formulas')">🔢 Formulas</button>
+        <button class="nav-btn" onclick="showTab('formulas33')">📋 33 Formulas</button>
+        <button class="nav-btn" onclick="showTab('graphs')">📈 Graphs</button>
+        <button class="nav-btn" onclick="showTab('domrange')">🎯 Domain/Range</button>
+        <button class="nav-btn" onclick="showTab('quiz')">🏆 Quiz</button>
+      </nav>
+
+      <!-- ——— BASICS ——— -->
+      <div class="section active" id="sec-basics">
+        <div class="card">
+          <div class="card-title">📐 Basic Trigonometric Ratios</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Angle →</th>
+                  <th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th>
+                  <th>120°</th><th>135°</th><th>150°</th><th>180°</th>
+                  <th>270°</th><th>360°</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td style="color:var(--cyan);font-weight:700">sin</td><td>0</td><td>½</td><td>1/√2</td><td>√3/2</td><td>1</td><td>√3/2</td><td>1/√2</td><td>½</td><td>0</td><td>−1</td><td>0</td></tr>
+                <tr><td style="color:var(--gold);font-weight:700">cos</td><td>1</td><td>√3/2</td><td>1/√2</td><td>½</td><td>0</td><td>−½</td><td>−1/√2</td><td>−√3/2</td><td>−1</td><td>0</td><td>1</td></tr>
+                <tr><td style="color:var(--pink);font-weight:700">tan</td><td>0</td><td>1/√3</td><td>1</td><td>√3</td><td class="ud">UD</td><td>−√3</td><td>−1</td><td>−1/√3</td><td>0</td><td class="ud">UD</td><td>0</td></tr>
+                <tr><td style="color:var(--green);font-weight:700">cosec</td><td class="ud">UD</td><td>2</td><td>√2</td><td>2/√3</td><td>1</td><td>2/√3</td><td>√2</td><td>2</td><td class="ud">UD</td><td>−1</td><td class="ud">UD</td></tr>
+                <tr><td style="color:var(--purple2);font-weight:700">sec</td><td>1</td><td>2/√3</td><td>√2</td><td>2</td><td class="ud">UD</td><td>−2</td><td>−√2</td><td>−2/√3</td><td>−1</td><td class="ud">UD</td><td>1</td></tr>
+                <tr><td style="color:var(--gold2);font-weight:700">cot</td><td class="ud">UD</td><td>√3</td><td>1</td><td>1/√3</td><td>0</td><td>−1/√3</td><td>−1</td><td>−√3</td><td class="ud">UD</td><td>0</td><td class="ud">UD</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:11px;color:var(--text-sec);margin-top:8px;"><span class="ud">UD</span> = Undefined</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🔄 Quadrant Sign Chart (ASTC Rule)</div>
+          <div class="fgrid">
+            <div class="fbox"><h3>📍 Quadrant I (0°–90°)</h3>
+              <div class="frow">All ratios <span class="fml2">POSITIVE</span></div>
+              <div class="frow">sin, cos, tan, cosec, sec, cot → all +ve</div>
+            </div>
+            <div class="fbox"><h3>📍 Quadrant II (90°–180°)</h3>
+              <div class="frow">Only <span class="fml2">sin & cosec</span> positive</div>
+              <div class="frow">cos, tan, sec, cot → negative</div>
+            </div>
+            <div class="fbox"><h3>📍 Quadrant III (180°–270°)</h3>
+              <div class="frow">Only <span class="fml3">tan & cot</span> positive</div>
+              <div class="frow">sin, cos, sec, cosec → negative</div>
+            </div>
+            <div class="fbox"><h3>📍 Quadrant IV (270°–360°)</h3>
+              <div class="frow">Only <span class="fml">cos & sec</span> positive</div>
+              <div class="frow">sin, tan, cosec, cot → negative</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🔗 Reciprocal & Quotient Identities</div>
+          <div class="fgrid">
+            <div class="fbox"><h3>Reciprocal</h3>
+              <div class="frow"><span class="fml">sin θ = 1/cosec θ</span></div>
+              <div class="frow"><span class="fml">cos θ = 1/sec θ</span></div>
+              <div class="frow"><span class="fml">tan θ = 1/cot θ</span></div>
+            </div>
+            <div class="fbox"><h3>Quotient</h3>
+              <div class="frow"><span class="fml">tan θ = sin θ / cos θ</span></div>
+              <div class="frow"><span class="fml">cot θ = cos θ / sin θ</span></div>
+            </div>
+            <div class="fbox"><h3>Pythagorean Identities</h3>
+              <div class="frow"><span class="fml2">sin²θ + cos²θ = 1</span></div>
+              <div class="frow"><span class="fml2">1 + tan²θ = sec²θ</span></div>
+              <div class="frow"><span class="fml2">1 + cot²θ = cosec²θ</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ——— FORMULAS ——— -->
+      <div class="section" id="sec-formulas">
+        <div class="card">
+          <div class="card-title">➕ Sum & Difference Formulas</div>
+          <div class="fgrid">
+            <div class="fbox"><h3>sin (A ± B)</h3>
+              <div class="frow"><span class="fml">sin(A+B) = sinA cosB + cosA sinB</span></div>
+              <div class="frow"><span class="fml">sin(A−B) = sinA cosB − cosA sinB</span></div>
+            </div>
+            <div class="fbox"><h3>cos (A ± B)</h3>
+              <div class="frow"><span class="fml">cos(A+B) = cosA cosB − sinA sinB</span></div>
+              <div class="frow"><span class="fml">cos(A−B) = cosA cosB + sinA sinB</span></div>
+            </div>
+            <div class="fbox"><h3>tan (A ± B)</h3>
+              <div class="frow"><span class="fml">tan(A+B) = (tanA+tanB)/(1−tanA tanB)</span></div>
+              <div class="frow"><span class="fml">tan(A−B) = (tanA−tanB)/(1+tanA tanB)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">✖️ Double Angle Formulas</div>
+          <div class="fgrid">
+            <div class="fbox"><h3>sin 2A</h3>
+              <div class="frow"><span class="fml2">sin 2A = 2 sinA cosA</span></div>
+              <div class="frow"><span class="fml">sin 2A = 2tanA / (1+tan²A)</span></div>
+            </div>
+            <div class="fbox"><h3>cos 2A</h3>
+              <div class="frow"><span class="fml2">cos 2A = cos²A − sin²A</span></div>
+              <div class="frow"><span class="fml">cos 2A = 2cos²A − 1 = 1 − 2sin²A</span></div>
+              <div class="frow"><span class="fml">cos 2A = (1−tan²A)/(1+tan²A)</span></div>
+            </div>
+            <div class="fbox"><h3>tan 2A</h3>
+              <div class="frow"><span class="fml2">tan 2A = 2tanA / (1−tan²A)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🔺 Triple Angle Formulas</div>
+          <div class="fgrid">
+            <div class="fbox"><h3>Triple Angle</h3>
+              <div class="frow"><span class="fml2">sin 3A = 3sinA − 4sin³A</span></div>
+              <div class="frow"><span class="fml2">cos 3A = 4cos³A − 3cosA</span></div>
+              <div class="frow"><span class="fml2">tan 3A = (3tanA−tan³A)/(1−3tan²A)</span></div>
+            </div>
+            <div class="fbox"><h3>Half Angle</h3>
+              <div class="frow"><span class="fml">sin(A/2) = ±√((1−cosA)/2)</span></div>
+              <div class="frow"><span class="fml">cos(A/2) = ±√((1+cosA)/2)</span></div>
+              <div class="frow"><span class="fml">tan(A/2) = sinA/(1+cosA)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📦 Product-to-Sum & Sum-to-Product</div>
+          <div class="fgrid">
+            <div class="fbox"><h3>Product → Sum</h3>
+              <div class="frow"><span class="fml">2sinA cosB = sin(A+B)+sin(A−B)</span></div>
+              <div class="frow"><span class="fml">2cosA sinB = sin(A+B)−sin(A−B)</span></div>
+              <div class="frow"><span class="fml">2cosA cosB = cos(A−B)+cos(A+B)</span></div>
+              <div class="frow"><span class="fml">2sinA sinB = cos(A−B)−cos(A+B)</span></div>
+            </div>
+            <div class="fbox"><h3>Sum → Product</h3>
+              <div class="frow"><span class="fml">sinC+sinD = 2sin((C+D)/2)cos((C−D)/2)</span></div>
+              <div class="frow"><span class="fml">sinC−sinD = 2cos((C+D)/2)sin((C−D)/2)</span></div>
+              <div class="frow"><span class="fml">cosC+cosD = 2cos((C+D)/2)cos((C−D)/2)</span></div>
+              <div class="frow"><span class="fml">cosC−cosD = −2sin((C+D)/2)sin((C−D)/2)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ——— 33 FORMULAS ——— -->
+      <div class="section" id="sec-formulas33">
+        <div class="card">
+          <div class="card-title">📋 33 Must-Know IIT JEE Trigonometry Formulas</div>
+          <div class="num-grid" id="formulaList"></div>
+        </div>
+      </div>
+
+      <!-- ——— GRAPHS ——— -->
+      <div class="section" id="sec-graphs">
+        <div class="card">
+          <div class="card-title">📈 Trigonometric Function Graphs — Click to Expand</div>
+          <div style="font-size:13px;color:var(--text-sec);margin-bottom:1rem;">Tap any graph to see detailed view with domain, range, period, and key formulas.</div>
+          <p style="font-size:12px;color:var(--gold);margin-bottom:.6rem;font-weight:700;">Standard Functions</p>
+          <div class="graph-grid" id="normalCardGrid"></div>
+          <p style="font-size:12px;color:var(--cyan);margin-top:1.2rem;margin-bottom:.6rem;font-weight:700;">Inverse Functions</p>
+          <div class="graph-grid" id="inverseCardGrid"></div>
+        </div>
+      </div>
+
+      <!-- ——— DOMAIN / RANGE ——— -->
+      <div class="section" id="sec-domrange">
+        <div class="card">
+          <div class="card-title">🎯 Domain & Range — All Trig Functions</div>
+          <div class="dr-grid">
+            <div class="dr-card">
+              <div class="dr-header normal">📊 Standard Functions</div>
+              <table class="dr-table">
+                <thead><tr><th>FUNCTION</th><th>DOMAIN</th><th>RANGE</th><th>PERIOD</th></tr></thead>
+                <tbody>
+                  <tr><td class="dr-fn">sin x</td><td class="dr-domain">ℝ (all reals)</td><td class="dr-range">[−1, 1]</td><td style="color:var(--purple2)">2π</td></tr>
+                  <tr><td class="dr-fn">cos x</td><td class="dr-domain">ℝ (all reals)</td><td class="dr-range">[−1, 1]</td><td style="color:var(--purple2)">2π</td></tr>
+                  <tr><td class="dr-fn">tan x</td><td class="dr-domain">ℝ − {(2n+1)π/2}</td><td class="dr-range">(−∞, +∞)</td><td style="color:var(--purple2)">π</td></tr>
+                  <tr><td class="dr-fn">cosec x</td><td class="dr-domain">ℝ − {nπ}</td><td class="dr-range">(−∞,−1]∪[1,+∞)</td><td style="color:var(--purple2)">2π</td></tr>
+                  <tr><td class="dr-fn">sec x</td><td class="dr-domain">ℝ − {(2n+1)π/2}</td><td class="dr-range">(−∞,−1]∪[1,+∞)</td><td style="color:var(--purple2)">2π</td></tr>
+                  <tr><td class="dr-fn">cot x</td><td class="dr-domain">ℝ − {nπ}</td><td class="dr-range">(−∞, +∞)</td><td style="color:var(--purple2)">π</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="dr-card">
+              <div class="dr-header inverse">🔁 Inverse Functions</div>
+              <table class="dr-table">
+                <thead><tr><th>FUNCTION</th><th>DOMAIN</th><th>RANGE (Principal)</th></tr></thead>
+                <tbody>
+                  <tr><td class="dr-fn">sin⁻¹ x</td><td class="dr-domain">[−1, 1]</td><td class="dr-range">[−π/2, π/2]</td></tr>
+                  <tr><td class="dr-fn">cos⁻¹ x</td><td class="dr-domain">[−1, 1]</td><td class="dr-range">[0, π]</td></tr>
+                  <tr><td class="dr-fn">tan⁻¹ x</td><td class="dr-domain">ℝ</td><td class="dr-range">(−π/2, π/2)</td></tr>
+                  <tr><td class="dr-fn">cosec⁻¹ x</td><td class="dr-domain">(−∞,−1]∪[1,+∞)</td><td class="dr-range">[−π/2,π/2]−{0}</td></tr>
+                  <tr><td class="dr-fn">sec⁻¹ x</td><td class="dr-domain">(−∞,−1]∪[1,+∞)</td><td class="dr-range">[0,π]−{π/2}</td></tr>
+                  <tr><td class="dr-fn">cot⁻¹ x</td><td class="dr-domain">ℝ</td><td class="dr-range">(0, π)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚡ Key Properties of Inverse Functions</div>
+          <div class="fgrid">
+            <div class="fbox"><h3>Complementary Pairs</h3>
+              <div class="frow"><span class="fml2">sin⁻¹x + cos⁻¹x = π/2</span></div>
+              <div class="frow"><span class="fml2">tan⁻¹x + cot⁻¹x = π/2</span></div>
+              <div class="frow"><span class="fml2">sec⁻¹x + cosec⁻¹x = π/2</span></div>
+            </div>
+            <div class="fbox"><h3>Negative Arguments</h3>
+              <div class="frow"><span class="fml">sin⁻¹(−x) = −sin⁻¹x</span></div>
+              <div class="frow"><span class="fml">cos⁻¹(−x) = π − cos⁻¹x</span></div>
+              <div class="frow"><span class="fml">tan⁻¹(−x) = −tan⁻¹x</span></div>
+            </div>
+            <div class="fbox"><h3>Double tan⁻¹</h3>
+              <div class="frow"><span class="fml">2tan⁻¹x = sin⁻¹(2x/(1+x²)) , |x|≤1</span></div>
+              <div class="frow"><span class="fml">2tan⁻¹x = cos⁻¹((1−x²)/(1+x²)) , x≥0</span></div>
+              <div class="frow"><span class="fml">2tan⁻¹x = tan⁻¹(2x/(1−x²)) , |x|&lt;1</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ——— QUIZ ——— -->
+      <div class="section" id="sec-quiz">
+        <div class="card">
+          <div class="card-title">🏆 Trigonometry Quiz — IIT JEE Level</div>
+          <div class="score-row">
+            <div class="score-stat"><div class="score-num" id="qScore">0</div><div class="score-lbl">Score</div></div>
+            <div class="score-stat"><div class="score-num" id="qCorrect" style="color:var(--green)">0</div><div class="score-lbl">Correct</div></div>
+            <div class="score-stat"><div class="score-num" id="qWrong" style="color:var(--red)">0</div><div class="score-lbl">Wrong</div></div>
+            <div class="score-stat"><div class="score-num" id="qTotal" style="color:var(--cyan)">0/10</div><div class="score-lbl">Progress</div></div>
+          </div>
+          <div class="prog-wrap"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+          <div id="quizArea"></div>
+          <div class="quiz-nav">
+            <button class="btn btn-primary" id="nextBtn" onclick="nextQ()" style="display:none">Next Question →</button>
+            <button class="btn btn-ghost" onclick="resetQuiz()">↺ Restart</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end container -->
+  </div><!-- end trigContent -->
+
+  <!-- ——— RELATIONS & FUNCTIONS ——— -->
+  <div id="rfContent" style="display:none;">
+    <header class="chapter-header">
+      <button class="back-btn" onclick="goHome()">← Back</button>
+      <span class="crown">🗂️</span>
+      <h1>RELATIONS &amp; FUNCTIONS</h1>
+      <div class="ch-badge-row">
+        <span class="ch-badge g">⚡ IIT JEE MAINS</span>
+        <span class="ch-badge c">🎯 ADVANCED</span>
+        <span class="ch-badge p">🔗 RELATIONS</span>
+        <span class="ch-badge gr">📐 FUNCTIONS</span>
+      </div>
+    </header>
+
+    <div class="container">
+      <nav class="nav" id="rfNav">
+        <button class="nav-btn active" onclick="showRfTab('relations')">🔗 Relations</button>
+        <button class="nav-btn" onclick="showRfTab('functions')">📐 Functions</button>
+        <button class="nav-btn" onclick="showRfTab('types')">📋 Function Types</button>
+        <button class="nav-btn" onclick="showRfTab('domrange')">🎯 Domain &amp; Range</button>
+        <button class="nav-btn" onclick="showRfTab('advanced')">⚡ Advanced</button>
+        <button class="nav-btn" onclick="showRfTab('rfquiz')">🏆 Quiz</button>
+      </nav>
+
+      <!-- ======= RELATIONS ======= -->
+      <div class="section active" id="rf-relations">
+
+        <div class="card">
+          <div class="card-title">🔗 What is a Relation?</div>
+          <div class="fgrid">
+            <div class="fbox" style="border-color:rgba(255,64,129,.3)">
+              <h3 style="color:var(--pink)">Definition</h3>
+              <div class="frow">If A and B are two non-empty sets, then any subset R of A×B is called a <span class="fml2">Relation from set A to set B</span></div>
+              <div class="frow"><span class="fml">R : A → B ⟺ R ⊆ A×B</span></div>
+              <div class="frow">If (x, y) ∈ R → we write <span class="fml2">xRy</span> (x is R-related to y)</div>
+              <div class="frow">If (x, y) ∉ R → we write <span class="fml">x<s>R</s>y</span> (x is NOT R-related to y)</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(0,229,255,.3)">
+              <h3 style="color:var(--cyan)">Domain &amp; Range</h3>
+              <div class="frow"><span class="fml2">Domain</span> of R = set of all first coordinates of elements of R → denoted by <span class="fml">Dom(R)</span></div>
+              <div class="frow"><span class="fml2">Range</span> of R = set of all second coordinates → denoted by <span class="fml">Range(R)</span></div>
+              <div class="frow">A relation R on set A means the relation from A to A → i.e., <span class="fml">R ⊆ A×A</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📋 Types of Relations</div>
+          <div class="fgrid">
+            <div class="fbox" style="border-color:rgba(255,215,0,.3)">
+              <h3 style="color:var(--gold)">Empty Relation</h3>
+              <div class="frow">A relation R in a set A is called <span class="fml2">empty</span> if no element of A is related to any element of A</div>
+              <div class="frow"><span class="fml">R = φ ⊆ A×A</span></div>
+            </div>
+            <div class="fbox" style="border-color:rgba(0,230,118,.3)">
+              <h3 style="color:var(--green)">Universal Relation</h3>
+              <div class="frow">A relation R in a set A is called <span class="fml2">universal</span> if each element of A is related to every element of A</div>
+              <div class="frow"><span class="fml">R = A×A</span></div>
+            </div>
+            <div class="fbox" style="border-color:rgba(179,136,255,.3)">
+              <h3 style="color:var(--purple2)">Identity Relation</h3>
+              <div class="frow"><span class="fml">R = {(x,y) : x∈A, y∈A, x=y}</span></div>
+              <div class="frow">OR <span class="fml">R = {(x,x) ; x∈A}</span></div>
+            </div>
+            <div class="fbox" style="border-color:rgba(0,229,255,.3)">
+              <h3 style="color:var(--cyan)">Reflexive Relation</h3>
+              <div class="frow">If <span class="fml2">(a,a) ∈ R</span> for every a∈A</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(255,64,129,.3)">
+              <h3 style="color:var(--pink)">Symmetric Relation</h3>
+              <div class="frow">If (a₁,a₂) ∈ R implies <span class="fml2">(a₂,a₁) ∈ R</span> for all a₁, a₂ ∈ A</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(255,165,0,.3)">
+              <h3 style="color:var(--gold2)">Transitive Relation</h3>
+              <div class="frow">If (a₁,a₂) ∈ R and (a₂,a₃) ∈ R implies <span class="fml2">(a₁,a₃) ∈ R</span> for all a₁,a₂,a₃ ∈ A</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(0,230,118,.3)">
+              <h3 style="color:var(--green)">Equivalence Relation</h3>
+              <div class="frow">R is <span class="fml2">reflexive + symmetric + transitive</span></div>
+            </div>
+            <div class="fbox" style="border-color:rgba(179,136,255,.3)">
+              <h3 style="color:var(--purple2)">Antisymmetric Relation</h3>
+              <div class="frow">If (a,b) ∈ R and (b,a) ∈ R ⟹ <span class="fml2">a = b</span>, ∀ a,b ∈ R</div>
+              <div class="frow">OR: aRb and bRa ⟹ a = b, ∀ a,b ∈ R</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🔁 Inverse Relation</div>
+          <div class="fgrid">
+            <div class="fbox" style="border-color:rgba(0,229,255,.3)">
+              <h3 style="color:var(--cyan)">Definition</h3>
+              <div class="frow">If A and B are two non-empty sets and R be a relation from A to B such that <span class="fml">R = {(a,b) : a∈A, b∈B}</span></div>
+              <div class="frow">Then the inverse of R, denoted by <span class="fml2">R⁻¹</span>, is a relation from B to A defined by:</div>
+              <div class="frow"><span class="fml2">R⁻¹ = {(b,a) : (a,b) ∈ R}</span></div>
+            </div>
+            <div class="fbox" style="border-color:rgba(255,215,0,.3)">
+              <h3 style="color:var(--gold)">Equivalence Class</h3>
+              <div class="frow">Let R be an equivalence relation on a non-empty set A. For all a∈A, the <span class="fml2">equivalence class of 'a'</span> is the set of all elements of A related to 'a' under R.</div>
+              <div class="frow">Denoted by <span class="fml">[a]</span></div>
+              <div class="frow"><span class="fml2">[a] = {x∈A : (x,a) ∈ R}</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ======= FUNCTIONS ======= -->
+      <div class="section" id="rf-functions">
+
+        <div class="card">
+          <div class="card-title">📐 What is a Function?</div>
+          <div class="fgrid">
+            <div class="fbox" style="border-color:rgba(255,64,129,.3)">
+              <h3 style="color:var(--pink)">Definition</h3>
+              <div class="frow">Let X and Y be two non-empty sets. A rule f which associates to each element x∈X a <span class="fml2">unique element</span>, denoted by f(x) of Y, is called a function from X to Y</div>
+              <div class="frow"><span class="fml">f : X → Y</span></div>
+              <div class="frow">• f(x) = image of x &nbsp;|&nbsp; x = pre-image of f(x)</div>
+              <div class="frow">• Y = co-domain of f &nbsp;|&nbsp; {f(x) : x∈X} = range of f</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(0,229,255,.3)">
+              <h3 style="color:var(--cyan)">Key Terminology</h3>
+              <div class="frow"><span class="fml2">Domain</span> = Set of all first elements (inputs) = Set X</div>
+              <div class="frow"><span class="fml2">Co-domain</span> = Set Y (all possible outputs)</div>
+              <div class="frow"><span class="fml2">Range</span> = {f(x) : x∈X} ⊆ Co-domain</div>
+              <div class="frow"><span class="fml2">Image</span> = f(x) for a specific x∈X</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🔢 Types of Functions</div>
+          <div class="fgrid">
+            <div class="fbox" style="border-color:rgba(255,215,0,.3)">
+              <h3 style="color:var(--gold)">One-One (Injective)</h3>
+              <div class="frow">f : X → Y is <span class="fml2">one-one</span> if images of distinct elements of X are distinct</div>
+              <div class="frow"><span class="fml">x₁, x₂ ∈ X : f(x₁) = f(x₂) ⟹ x₁ = x₂</span></div>
+              <div class="frow">Otherwise f is called <span class="fml">many-one</span></div>
+            </div>
+            <div class="fbox" style="border-color:rgba(0,230,118,.3)">
+              <h3 style="color:var(--green)">Onto (Surjective)</h3>
+              <div class="frow">f : X → Y is <span class="fml2">onto</span> if given any y∈Y, ∃ x∈X such that f(x) = y</div>
+              <div class="frow">i.e., <span class="fml">Range(f) = Co-domain = Y</span></div>
+              <div class="frow">Every element of Y has at least one pre-image in X</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(0,229,255,.3)">
+              <h3 style="color:var(--cyan)">Bijective</h3>
+              <div class="frow">A function that is both <span class="fml2">one-one (injective) and onto (surjective)</span></div>
+              <div class="frow">Also called a <span class="fml">one-to-one correspondence</span></div>
+            </div>
+            <div class="fbox" style="border-color:rgba(179,136,255,.3)">
+              <h3 style="color:var(--purple2)">Even &amp; Odd Functions</h3>
+              <div class="frow"><span class="fml2">Even:</span> f(−x) = f(x) for all x in domain</div>
+              <div class="frow"><span class="fml2">Odd:</span> f(−x) = −f(x) for all x in domain</div>
+              <div class="frow">Increasing: f(x₁) &lt; f(x₂) when x₁ &lt; x₂</div>
+              <div class="frow">Decreasing: f(x₁) &gt; f(x₂) when x₁ &lt; x₂</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(255,64,129,.3)">
+              <h3 style="color:var(--pink)">Invertible Function</h3>
+              <div class="frow">A function f : X → Y has an inverse if and only if f is <span class="fml2">bijective</span></div>
+              <div class="frow">If f(x) = y then <span class="fml">f⁻¹(y) = x</span></div>
+              <div class="frow"><span class="fml">f⁻¹ ∘ f = Iₓ</span> and <span class="fml">f ∘ f⁻¹ = I_Y</span></div>
+            </div>
+            <div class="fbox" style="border-color:rgba(255,165,0,.3)">
+              <h3 style="color:var(--gold2)">Composition of Functions</h3>
+              <div class="frow">If f : A→B and g : B→C, then <span class="fml2">gof : A→C</span></div>
+              <div class="frow"><span class="fml">(gof)(x) = g(f(x))</span></div>
+              <div class="frow"><span class="fml">(fog)(x) = f(g(x))</span></div>
+              <div class="frow">Note: gof ≠ fog (not commutative in general)</div>
+              <div class="frow">But: <span class="fml">(hog)of = ho(gof)</span> — Associative ✅</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">⚙️ Binary Operations</div>
+          <div class="fgrid">
+            <div class="fbox" style="border-color:rgba(0,229,255,.3)">
+              <h3 style="color:var(--cyan)">Definition</h3>
+              <div class="frow">A <span class="fml2">binary operation</span> ∗ on a set A is a function ∗ : A×A → A</div>
+              <div class="frow">An element <span class="fml2">e ∈ X</span> is the <b>identity element</b> for binary operation ∗ if <span class="fml">a ∗ e = e ∗ a = a</span>, ∀ a∈X</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(255,215,0,.3)">
+              <h3 style="color:var(--gold)">Inverse of an Element</h3>
+              <div class="frow">An element a∈X is <span class="fml2">invertible</span> for ∗ if ∃ b∈X such that <span class="fml">a ∗ b = b ∗ a = e</span></div>
+              <div class="frow">The element b is called the <span class="fml2">inverse of a</span> and is denoted by a⁻¹</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(0,230,118,.3)">
+              <h3 style="color:var(--green)">Properties</h3>
+              <div class="frow"><span class="fml2">Commutative:</span> a ∗ b = b ∗ a ∀ a,b ∈ X</div>
+              <div class="frow"><span class="fml2">Associative:</span> (a∗b)∗c = a∗(b∗c) ∀ a,b,c ∈ X</div>
+              <div class="frow">Composition is associative but not commutative</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ======= FUNCTION TYPES TABLE ======= -->
+      <div class="section" id="rf-types">
+        <div class="card">
+          <div class="card-title">📊 Standard Functions — Domain &amp; Range Table</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>S.No.</th><th>Function</th><th>Domain</th><th>Range</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="color:var(--gold);font-weight:700">1</td>
+                  <td style="color:var(--cyan)">Polynomial f(x) = aₙxⁿ + … + a₀</td>
+                  <td>ℝ</td>
+                  <td>ℝ (if degree odd) <br><span style="color:var(--text-sec);font-size:11px">Subset of ℝ (if degree even)</span></td>
+                </tr>
+                <tr>
+                  <td style="color:var(--gold);font-weight:700">2</td>
+                  <td style="color:var(--cyan)">Rational f(x) = P(x)/Q(x)</td>
+                  <td>All reals except Q(x) = 0</td>
+                  <td>Depends on function</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--gold);font-weight:700">3</td>
+                  <td style="color:var(--cyan)">Exponential aˣ, a &gt; 0</td>
+                  <td>ℝ</td>
+                  <td style="color:var(--green)">(0, ∞)</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--gold);font-weight:700">4</td>
+                  <td style="color:var(--cyan)">Logarithmic log_a(x), x&gt;0, a&gt;0, a≠1</td>
+                  <td style="color:var(--green)">(0, ∞)</td>
+                  <td>ℝ</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--gold);font-weight:700">5</td>
+                  <td style="color:var(--cyan)">Identity f(x) = x</td>
+                  <td>ℝ</td>
+                  <td>ℝ</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--gold);font-weight:700">6</td>
+                  <td style="color:var(--cyan)">Modulus |x|</td>
+                  <td>ℝ</td>
+                  <td style="color:var(--green)">[0, ∞)</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--gold);font-weight:700">7</td>
+                  <td style="color:var(--cyan)">Signum sgn(x) = |x|/x (x≠0), 0 (x=0)</td>
+                  <td>ℝ</td>
+                  <td style="color:var(--pink)">{−1, 0, 1}</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--gold);font-weight:700">8</td>
+                  <td style="color:var(--cyan)">Greatest Integer [x]</td>
+                  <td>ℝ</td>
+                  <td>Set of Integers (ℤ)</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--gold);font-weight:700">9</td>
+                  <td style="color:var(--cyan)">Constant f(x) = c</td>
+                  <td>ℝ</td>
+                  <td style="color:var(--purple2)">{c}</td>
+                </tr>
+                <tr>
+                  <td style="color:var(--gold);font-weight:700">10</td>
+                  <td style="color:var(--cyan)">Square Root √x</td>
+                  <td style="color:var(--green)">[0, ∞)</td>
+                  <td style="color:var(--green)">[0, ∞)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🔁 Transformation of Functions</div>
+          <div class="fgrid">
+            <div class="fbox" style="border-color:rgba(0,229,255,.3)">
+              <h3 style="color:var(--cyan)">Vertical Shifts</h3>
+              <div class="frow"><span class="fml">y = f(x) + c</span> → shift <span class="fml2">up</span> by c</div>
+              <div class="frow"><span class="fml">y = f(x) − c</span> → shift <span class="fml2">down</span> by c</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(255,215,0,.3)">
+              <h3 style="color:var(--gold)">Horizontal Shifts</h3>
+              <div class="frow"><span class="fml">y = f(x + c)</span> → shift <span class="fml2">left</span> by c</div>
+              <div class="frow"><span class="fml">y = f(x − c)</span> → shift <span class="fml2">right</span> by c</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(255,64,129,.3)">
+              <h3 style="color:var(--pink)">Reflections</h3>
+              <div class="frow"><span class="fml">y = −f(x)</span> → reflection in <span class="fml2">x-axis</span></div>
+              <div class="frow"><span class="fml">y = f(−x)</span> → reflection in <span class="fml2">y-axis</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ======= DOMAIN & RANGE ======= -->
+      <div class="section" id="rf-domrange">
+        <div class="card">
+          <div class="card-title">🎯 Domain Rules — Important</div>
+          <div class="fgrid">
+            <div class="fbox" style="border-color:rgba(255,64,129,.3)">
+              <h3 style="color:var(--pink)">Square Root</h3>
+              <div class="frow">For <span class="fml">√f(x)</span> to be defined: <span class="fml2">f(x) ≥ 0</span></div>
+              <div class="frow">Example: √(x−2) → domain: x ≥ 2 → [2, ∞)</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(255,215,0,.3)">
+              <h3 style="color:var(--gold)">Logarithm</h3>
+              <div class="frow">For <span class="fml">log f(x)</span> to be defined: <span class="fml2">f(x) &gt; 0</span></div>
+              <div class="frow">Example: log(x−1) → domain: x &gt; 1 → (1, ∞)</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(0,229,255,.3)">
+              <h3 style="color:var(--cyan)">Fraction / Division</h3>
+              <div class="frow">For <span class="fml">1/f(x)</span>: <span class="fml2">f(x) ≠ 0</span></div>
+              <div class="frow">Exclude all x where denominator = 0</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(0,230,118,.3)">
+              <h3 style="color:var(--green)">Logarithm Base Rules</h3>
+              <div class="frow">log_a(x) defined when: <span class="fml2">x &gt; 0, a &gt; 0, a ≠ 1</span></div>
+              <div class="frow">Logarithm argument &gt; 0</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(179,136,255,.3)">
+              <h3 style="color:var(--purple2)">Combining Rules</h3>
+              <div class="frow">Find domain of each part separately, then take <span class="fml2">intersection</span></div>
+              <div class="frow">Domain of f+g, f−g, fg = Dom(f) ∩ Dom(g)</div>
+              <div class="frow">Domain of f/g = Dom(f) ∩ Dom(g) − {x : g(x)=0}</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(255,165,0,.3)">
+              <h3 style="color:var(--gold2)">Range Tips</h3>
+              <div class="frow">• For polynomials: use calculus (maxima/minima)</div>
+              <div class="frow">• For rational: let y = f(x), express x in terms of y</div>
+              <div class="frow">• Always check: <span class="fml">Range ⊆ Co-domain</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📌 Quick Domain &amp; Range Reference</div>
+          <div class="dr-grid">
+            <div class="dr-card">
+              <div class="dr-header normal">Standard Functions</div>
+              <table class="dr-table">
+                <thead><tr><th>FUNCTION</th><th>DOMAIN</th><th>RANGE</th></tr></thead>
+                <tbody>
+                  <tr><td class="dr-fn">f(x) = x</td><td class="dr-domain">ℝ</td><td class="dr-range">ℝ</td></tr>
+                  <tr><td class="dr-fn">f(x) = x²</td><td class="dr-domain">ℝ</td><td class="dr-range">[0, ∞)</td></tr>
+                  <tr><td class="dr-fn">f(x) = x³</td><td class="dr-domain">ℝ</td><td class="dr-range">ℝ</td></tr>
+                  <tr><td class="dr-fn">f(x) = √x</td><td class="dr-domain">[0, ∞)</td><td class="dr-range">[0, ∞)</td></tr>
+                  <tr><td class="dr-fn">f(x) = 1/x</td><td class="dr-domain">ℝ − {0}</td><td class="dr-range">ℝ − {0}</td></tr>
+                  <tr><td class="dr-fn">f(x) = |x|</td><td class="dr-domain">ℝ</td><td class="dr-range">[0, ∞)</td></tr>
+                  <tr><td class="dr-fn">f(x) = eˣ</td><td class="dr-domain">ℝ</td><td class="dr-range">(0, ∞)</td></tr>
+                  <tr><td class="dr-fn">f(x) = ln x</td><td class="dr-domain">(0, ∞)</td><td class="dr-range">ℝ</td></tr>
+                  <tr><td class="dr-fn">f(x) = [x]</td><td class="dr-domain">ℝ</td><td class="dr-range">ℤ (integers)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======= ADVANCED ======= -->
+      <div class="section" id="rf-advanced">
+        <div class="card">
+          <div class="card-title">⚡ Advanced Formulas &amp; Properties</div>
+          <div class="fgrid">
+            <div class="fbox" style="border-color:rgba(255,215,0,.3)">
+              <h3 style="color:var(--gold)">Composition Properties</h3>
+              <div class="frow"><span class="fml">(gof)(x) = g(f(x))</span></div>
+              <div class="frow"><span class="fml">(fog)(x) = f(g(x))</span></div>
+              <div class="frow">If f, g are one-one ⟹ <span class="fml2">gof is one-one</span></div>
+              <div class="frow">If f, g are onto ⟹ <span class="fml2">gof is onto</span></div>
+              <div class="frow">If gof is one-one ⟹ f is one-one</div>
+              <div class="frow">If gof is onto ⟹ g is onto</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(0,229,255,.3)">
+              <h3 style="color:var(--cyan)">Inverse Function Properties</h3>
+              <div class="frow">f is invertible iff <span class="fml2">f is bijective</span></div>
+              <div class="frow"><span class="fml">f⁻¹ ∘ f = Iₓ</span> (identity on X)</div>
+              <div class="frow"><span class="fml">f ∘ f⁻¹ = I_Y</span> (identity on Y)</div>
+              <div class="frow"><span class="fml">(f⁻¹)⁻¹ = f</span></div>
+              <div class="frow"><span class="fml">(gof)⁻¹ = f⁻¹og⁻¹</span></div>
+            </div>
+            <div class="fbox" style="border-color:rgba(0,230,118,.3)">
+              <h3 style="color:var(--green)">Number of Functions</h3>
+              <div class="frow">If |A| = m, |B| = n:</div>
+              <div class="frow">Total functions from A to B = <span class="fml2">nᵐ</span></div>
+              <div class="frow">One-one (if n≥m): <span class="fml2">ⁿPₘ = n!/(n−m)!</span></div>
+              <div class="frow">Onto (surjective): uses inclusion-exclusion</div>
+              <div class="frow">Bijective (m=n): <span class="fml2">n!</span></div>
+            </div>
+            <div class="fbox" style="border-color:rgba(179,136,255,.3)">
+              <h3 style="color:var(--purple2)">Relation Count</h3>
+              <div class="frow">Total relations from A to B = <span class="fml2">2^(mn)</span></div>
+              <div class="frow">where |A| = m, |B| = n</div>
+              <div class="frow">Reflexive relations on A = <span class="fml2">2^(n²−n)</span></div>
+              <div class="frow">Symmetric relations on A = <span class="fml2">2^(n(n+1)/2)</span></div>
+            </div>
+            <div class="fbox" style="border-color:rgba(255,64,129,.3)">
+              <h3 style="color:var(--pink)">Equivalence Partition</h3>
+              <div class="frow">An equivalence relation R on set A <span class="fml2">partitions A</span> into disjoint equivalence classes</div>
+              <div class="frow">Union of all classes = A</div>
+              <div class="frow">Any two distinct classes are disjoint</div>
+            </div>
+            <div class="fbox" style="border-color:rgba(255,165,0,.3)">
+              <h3 style="color:var(--gold2)">Modulus &amp; Signum</h3>
+              <div class="frow"><span class="fml">|x| = x if x≥0; −x if x&lt;0</span></div>
+              <div class="frow"><span class="fml">sgn(x) = 1 (x&gt;0), 0 (x=0), −1 (x&lt;0)</span></div>
+              <div class="frow"><span class="fml">|x| = x · sgn(x)</span></div>
+              <div class="frow"><span class="fml">|xy| = |x||y|</span></div>
+              <div class="frow"><span class="fml">|x+y| ≤ |x| + |y|</span> (Triangle Inequality)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======= QUIZ ======= -->
+      <div class="section" id="rf-rfquiz">
+        <div class="card">
+          <div class="card-title">🏆 Relations &amp; Functions Quiz — IIT JEE Level</div>
+          <div class="score-row">
+            <div class="score-stat"><div class="score-num" id="rfScore">0</div><div class="score-lbl">Score</div></div>
+            <div class="score-stat"><div class="score-num" id="rfCorrect" style="color:var(--green)">0</div><div class="score-lbl">Correct</div></div>
+            <div class="score-stat"><div class="score-num" id="rfWrong" style="color:var(--red)">0</div><div class="score-lbl">Wrong</div></div>
+            <div class="score-stat"><div class="score-num" id="rfTotal" style="color:var(--cyan)">0/10</div><div class="score-lbl">Progress</div></div>
+          </div>
+          <div class="prog-wrap"><div class="prog-fill" id="rfProgFill" style="width:0%"></div></div>
+          <div id="rfQuizArea"></div>
+          <div class="quiz-nav">
+            <button class="btn btn-primary" id="rfNextBtn" onclick="rfNextQ()" style="display:none">Next Question →</button>
+            <button class="btn btn-ghost" onclick="rfResetQuiz()">↺ Restart</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end container -->
+  </div><!-- end rfContent -->
+
+</div><!-- end chapterPage -->
+
+<!-- ==================== HELP / DEVELOPER MODAL ==================== -->
+<div id="helpModal">
+  <div class="help-box">
+    <button class="help-close" onclick="closeHelpModal()">✕</button>
+    <div class="help-title">🛠️ DEVELOPER GUIDE</div>
+    <div style="text-align:center;margin-bottom:1.2rem;">
+      <span class="dev-badge">⚙️ DEVELOPER MODE</span>
+    </div>
+
+    <div class="help-section">
+      <h3>📋 How to Add Quiz Questions</h3>
+      <div class="help-row"><span class="help-icon">1️⃣</span><div>Open the file in any text or code editor (VS Code, Notepad++, etc.)</div></div>
+      <div class="help-row"><span class="help-icon">2️⃣</span><div>Find <code style="background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;color:var(--cyan);">var quizData = [</code> — these are the built-in Trigonometry quiz questions</div></div>
+      <div class="help-row"><span class="help-icon">3️⃣</span><div>Add new questions inside the array using the format below</div></div>
+      <div class="help-code">
+{q: 'Write your question here?',<br>
+&nbsp;opts: ['Option A', 'Option B', 'Option C', 'Option D'],<br>
+&nbsp;ans: 0,&nbsp;&nbsp;// 0=A, 1=B, 2=C, 3=D (index of the correct answer)<br>
+&nbsp;exp: 'Write explanation here'}
+      </div>
+      <div class="help-row"><span class="help-icon">💡</span><div>Or use the <strong style="color:var(--pink)">Quick Quiz</strong> button to add questions directly in-app — no file editing required!</div></div>
+    </div>
+
+    <div class="help-section">
+      <h3>🏷️ Quiz Chapters / Tags</h3>
+      <div style="margin-bottom:.5rem;font-size:13px;color:var(--text-sec);">To assign questions to different chapters in Quick Quiz, add a <code style="background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;color:var(--cyan);">chapter</code> field:</div>
+      <div class="help-code">
+{q: 'sin(A+B) = ?', opts: [...], ans: 0, exp: '...',<br>
+&nbsp;<strong style="color:var(--gold)">chapter: 'trigonometry'</strong>}
+      </div>
+      <div style="margin-top:6px;">
+        Available chapters:
+        <span class="help-tag">trigonometry</span>
+        <span class="help-tag" style="background:rgba(255,215,0,.1);color:var(--gold);border-color:rgba(255,215,0,.25);">algebra</span>
+        <span class="help-tag" style="background:rgba(0,230,118,.1);color:var(--green);border-color:rgba(0,230,118,.25);">calculus</span>
+        <span class="help-tag" style="background:rgba(255,64,129,.1);color:var(--pink);border-color:rgba(255,64,129,.25);">coordinate</span>
+        <span class="help-tag" style="background:rgba(179,136,255,.1);color:var(--purple2);border-color:rgba(179,136,255,.25);">misc</span>
+      </div>
+    </div>
+
+    <div class="help-section">
+      <h3>➕ Adding New Chapters</h3>
+      <div class="help-row"><span class="help-icon">🔓</span><div>To unlock Coming Soon chapters, change their <code style="background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;color:var(--cyan);">class="chapter-card coming-soon"</code> to <code style="background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;color:var(--green);">class="chapter-card available"</code></div></div>
+      <div class="help-row"><span class="help-icon">📝</span><div>Then add <code style="background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;color:var(--cyan);">onclick="openChapter('algebra')"</code> and build that chapter's HTML content</div></div>
+    </div>
+
+    <div class="help-section">
+      <h3>🔒 Security Features (How to Remove)</h3>
+      <div class="help-row"><span class="help-icon">⚠️</span><div>Find the <code style="background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;color:var(--red);">// ===SECURITY===</code> section near the end of the file and delete it — right-click, copy, and DevTools will all be re-enabled</div></div>
+    </div>
+
+    <div style="margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--border);">
+
+      <!-- DEVELOPER -->
+      <div style="background:linear-gradient(135deg,rgba(255,215,0,.08),rgba(124,77,255,.1));border:1px solid rgba(255,215,0,.25);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <span style="font-size:26px;">👨‍💻</span>
+          <div>
+            <div style="font-size:10px;font-weight:700;color:var(--text-sec);letter-spacing:2px;text-transform:uppercase;">Developer / Creator</div>
+            <div style="font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;">DEEPESH KUMAR</div>
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-sec);line-height:1.7;">
+          The mind behind this entire project — Deepesh Kumar designed, coded, and crafted every pixel of this Math IIT JEE guide from scratch. With a passion for making complex mathematics accessible and visually engaging, he built this interactive platform to empower every IIT JEE aspirant to study smarter, not harder. 🚀
+        </div>
+      </div>
+
+      <!-- SUPPORTER -->
+      <div style="background:linear-gradient(135deg,rgba(0,229,255,.07),rgba(0,230,118,.08));border:1px solid rgba(0,229,255,.22);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <span style="font-size:26px;">🌟</span>
+          <div>
+            <div style="font-size:10px;font-weight:700;color:var(--text-sec);letter-spacing:2px;text-transform:uppercase;">Supported &amp; Guided By</div>
+            <div style="font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;">HALENDER KUMAR</div>
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-sec);line-height:1.7;">
+          The guiding force and backbone of this project — Halender Kumar provided unwavering support, valuable guidance, and constant encouragement throughout the development journey. His insights and mentorship helped shape this platform into the polished, student-friendly tool it is today. A true pillar of strength behind the scenes. 💪
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <div style="font-size:12px;color:var(--text-sec);letter-spacing:.5px;">Made with 💜 for IIT JEE Aspirants</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== GLOBAL QUIZ MODAL ==================== -->
+<div id="globalQuizModal">
+  <div class="gq-box">
+    <button class="gq-close" onclick="closeGlobalQuiz()">✕</button>
+    <div class="gq-title">🏆 QUICK QUIZ</div>
+    <div style="text-align:center;font-size:12px;color:var(--text-sec);margin-bottom:.5rem;letter-spacing:.5px;">Choose a chapter and start practising!</div>
+
+    <div class="gq-chapter-tabs" id="gqChapterTabs"></div>
+
+    <div class="gq-score-row">
+      <div class="gq-stat"><div class="gq-num" id="gqScore">0</div><div class="gq-lbl">Score</div></div>
+      <div class="gq-stat"><div class="gq-num" id="gqCorrect" style="color:var(--green)">0</div><div class="gq-lbl">Correct</div></div>
+      <div class="gq-stat"><div class="gq-num" id="gqWrong" style="color:var(--red)">0</div><div class="gq-lbl">Wrong</div></div>
+      <div class="gq-stat"><div class="gq-num" id="gqTotal" style="color:var(--cyan)">0/0</div><div class="gq-lbl">Progress</div></div>
+    </div>
+    <div class="gq-prog-wrap"><div class="gq-prog-fill" id="gqProgFill" style="width:0%"></div></div>
+
+    <div id="gqArea"></div>
+    <div class="gq-nav">
+      <button class="btn btn-primary" id="gqNextBtn" onclick="gqNext()" style="display:none">Next →</button>
+      <button class="btn btn-ghost" onclick="gqReset()">↺ Restart</button>
+    </div>
+
+    <!-- Add Question Section -->
+    <div class="add-q-section">
+      <div class="add-q-title">➕ Add New Question <span class="q-count-badge" id="customQCount">0 custom</span></div>
+      <div class="add-q-form">
+        <input class="add-q-input" id="aqQuestion" placeholder="Type your question here... (e.g. tan 60° = ?)">
+        <div class="add-q-opts-grid">
+          <input class="add-q-input" id="aqA" placeholder="Option A">
+          <input class="add-q-input" id="aqB" placeholder="Option B">
+          <input class="add-q-input" id="aqC" placeholder="Option C">
+          <input class="add-q-input" id="aqD" placeholder="Option D">
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <select class="ans-select" id="aqAns">
+            <option value="0">✅ Correct Answer: A</option>
+            <option value="1">✅ Correct Answer: B</option>
+            <option value="2">✅ Correct Answer: C</option>
+            <option value="3">✅ Correct Answer: D</option>
+          </select>
+          <select class="ans-select" id="aqChapter">
+            <option value="trigonometry">📐 Trigonometry</option>
+            <option value="algebra">🔢 Algebra</option>
+            <option value="calculus">∫ Calculus</option>
+            <option value="coordinate">📈 Coordinate</option>
+            <option value="misc">📚 Misc</option>
+          </select>
+        </div>
+        <input class="add-q-input" id="aqExp" placeholder="Explanation (optional)... e.g. tan 60° = √3/1 = √3">
+        <button class="save-q-btn" onclick="addCustomQuestion()">💾 Save Question</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== HELP MODAL ====================
+function openHelpModal() {
+  document.getElementById('helpModal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+function closeHelpModal() {
+  document.getElementById('helpModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+document.getElementById('helpModal').addEventListener('click', function(e) {
+  if (e.target === this) closeHelpModal();
+});
+
+// ==================== GLOBAL QUIZ ====================
+var _gqCustomQuestions = [];
+var _gqCurrentChapter = 'all';
+var _gqIdx = 0, _gqScore = 0, _gqCorrect = 0, _gqWrong = 0, _gqAnswered = false;
+var _gqFiltered = [];
+
+var _gqChapters = [
+  { id:'all',    label:'⚡ All',          color:'' },
+  { id:'trigonometry', label:'📐 Trigo',  color:'' },
+  { id:'algebra',      label:'🔢 Algebra', color:'' },
+  { id:'calculus',     label:'∫ Calculus', color:'' },
+  { id:'coordinate',   label:'📈 Coord',   color:'' },
+  { id:'misc',         label:'📚 Misc',    color:'' },
+];
+
+function _gqGetAllQuestions() {
+  // Base trigonometry questions (same as built-in quiz but with chapter tag)
+  var base = [
+    {q:'sin 30° + cos 60° = ?', opts:['1','0.5','√3/2','2'], ans:0, exp:'sin 30°=½, cos 60°=½, sum=1', chapter:'trigonometry'},
+    {q:'Value of sin²45° + cos²45°', opts:['0','1','√2','2'], ans:1, exp:'Pythagorean identity: sin²θ+cos²θ=1 always', chapter:'trigonometry'},
+    {q:'tan 45° = ?', opts:['0','√3','1','1/√3'], ans:2, exp:'tan 45°=sin45°/cos45°=(1/√2)/(1/√2)=1', chapter:'trigonometry'},
+    {q:'Which is correct?', opts:['1+tan²θ=sec²θ','1+tan²θ=cosec²θ','1+cot²θ=sec²θ','tan²θ+cos²θ=1'], ans:0, exp:'1+tan²θ=sec²θ is a standard Pythagorean identity', chapter:'trigonometry'},
+    {q:'sin(90°−θ) = ?', opts:['sinθ','-sinθ','cosθ','-cosθ'], ans:2, exp:'Complementary angle: sin(90°−θ)=cosθ', chapter:'trigonometry'},
+    {q:'cos(180°−θ) = ?', opts:['cosθ','sinθ','-sinθ','-cosθ'], ans:3, exp:'cos(π−θ)=−cosθ (Quadrant II, cos is negative)', chapter:'trigonometry'},
+    {q:'sin 2A = ?', opts:['2sinA','cos²A−sin²A','2sinA cosA','2cosA'], ans:2, exp:'Double angle: sin 2A=2 sinA cosA', chapter:'trigonometry'},
+    {q:'Principal range of sin⁻¹ x is?', opts:['[0,π]','(−π/2,π/2)','[−π/2,π/2]','(0,π)'], ans:2, exp:'sin⁻¹ x has principal value branch [−π/2, π/2]', chapter:'trigonometry'},
+    {q:'sin⁻¹ x + cos⁻¹ x = ?', opts:['π','π/2','0','2π'], ans:1, exp:'Complementary inverse: sin⁻¹x+cos⁻¹x=π/2 for x∈[−1,1]', chapter:'trigonometry'},
+    {q:'Period of tan x is?', opts:['2π','π/2','π','4π'], ans:2, exp:'tan x repeats every π radians', chapter:'trigonometry'},
+  ];
+  return base.concat(_gqCustomQuestions);
+}
+
+function _gqFilterQuestions(chapter) {
+  var all = _gqGetAllQuestions();
+  if (chapter === 'all') return all;
+  return all.filter(function(q) { return (q.chapter || 'misc') === chapter; });
+}
+
+function _gqBuildTabs() {
+  var tabs = document.getElementById('gqChapterTabs');
+  tabs.innerHTML = '';
+  _gqChapters.forEach(function(ch) {
+    var qs = _gqFilterQuestions(ch.id);
+    var btn = document.createElement('button');
+    btn.className = 'gq-tab' + (ch.id === _gqCurrentChapter ? ' active' : '');
+    btn.innerHTML = ch.label + ' <span style="opacity:.6;font-size:10px;">('+qs.length+')</span>';
+    btn.onclick = function() { _gqCurrentChapter = ch.id; _gqBuildTabs(); gqReset(); };
+    tabs.appendChild(btn);
+  });
+}
+
+function _gqUpdateStats() {
+  var total = _gqFiltered.length;
+  document.getElementById('gqScore').textContent = _gqScore;
+  document.getElementById('gqCorrect').textContent = _gqCorrect;
+  document.getElementById('gqWrong').textContent = _gqWrong;
+  document.getElementById('gqTotal').textContent = _gqIdx + '/' + total;
+  document.getElementById('gqProgFill').style.width = (total > 0 ? (_gqIdx / total * 100) : 0) + '%';
+  document.getElementById('customQCount').textContent = _gqCustomQuestions.length + ' custom';
+}
+
+function gqReset() {
+  _gqFiltered = _gqFilterQuestions(_gqCurrentChapter);
+  _gqIdx = 0; _gqScore = 0; _gqCorrect = 0; _gqWrong = 0;
+  _gqUpdateStats();
+  _gqRenderQ();
+}
+
+function _gqRenderQ() {
+  var area = document.getElementById('gqArea');
+  var nextBtn = document.getElementById('gqNextBtn');
+  if (_gqFiltered.length === 0) {
+    area.innerHTML = '<div style="text-align:center;padding:2rem"><div style="font-size:40px">📭</div><div style="font-size:15px;color:var(--text-sec);margin-top:12px;">No questions available for this chapter.<br>Add some questions below!</div></div>';
+    nextBtn.style.display = 'none';
+    return;
+  }
+  if (_gqIdx >= _gqFiltered.length) {
+    var pct = Math.round(_gqScore / _gqFiltered.length * 100);
+    area.innerHTML = '<div style="text-align:center;padding:1.5rem">'
+      + '<div style="font-size:48px">' + (pct>=80?'🎉':pct>=50?'💪':'📚') + '</div>'
+      + '<div style="font-size:22px;font-weight:800;color:var(--gold);margin:12px 0">Quiz Complete!</div>'
+      + '<div style="font-size:16px;color:var(--cyan)">Score: ' + _gqScore + '/' + _gqFiltered.length + ' (' + pct + '%)</div>'
+      + '<div style="font-size:13px;color:var(--text-sec);margin-top:8px">' + (pct>=80?'Excellent! IIT JEE ready 🚀':pct>=50?'Good work! Keep practicing 💪':'Keep studying! 📚') + '</div></div>';
+    nextBtn.style.display = 'none';
+    return;
+  }
+  _gqAnswered = false;
+  var q = _gqFiltered[_gqIdx];
+  var html = '<div class="gq-question">Q' + (_gqIdx+1) + '. ' + q.q + '</div><div class="gq-opts">';
+  q.opts.forEach(function(o, i) {
+    html += '<button class="gq-opt" onclick="gqAnswer('+i+')">'+String.fromCharCode(65+i)+'. '+o+'</button>';
+  });
+  html += '</div><div class="gq-exp" id="gqExp">' + (q.exp || '') + '</div>';
+  area.innerHTML = html;
+  nextBtn.style.display = 'none';
+}
+
+function gqAnswer(i) {
+  if (_gqAnswered) return;
+  _gqAnswered = true;
+  var q = _gqFiltered[_gqIdx];
+  var opts = document.querySelectorAll('.gq-opt');
+  opts.forEach(function(o, idx) {
+    if (idx === q.ans) o.classList.add('correct');
+    else if (idx === i && i !== q.ans) o.classList.add('wrong');
+    o.style.pointerEvents = 'none';
+  });
+  if (i === q.ans) { _gqScore++; _gqCorrect++; } else { _gqWrong++; }
+  _gqIdx++;
+  _gqUpdateStats();
+  var exp = document.getElementById('gqExp');
+  if (exp && q.exp) exp.classList.add('show');
+  document.getElementById('gqNextBtn').style.display = 'inline-flex';
+}
+
+function gqNext() { _gqRenderQ(); }
+
+function addCustomQuestion() {
+  var q = document.getElementById('aqQuestion').value.trim();
+  var a = document.getElementById('aqA').value.trim();
+  var b = document.getElementById('aqB').value.trim();
+  var c = document.getElementById('aqC').value.trim();
+  var d = document.getElementById('aqD').value.trim();
+  var ans = parseInt(document.getElementById('aqAns').value);
+  var chapter = document.getElementById('aqChapter').value;
+  var exp = document.getElementById('aqExp').value.trim();
+
+  if (!q || !a || !b || !c || !d) {
+    alert('❗ Please fill in the question and all four options!');
+    return;
+  }
+
+  _gqCustomQuestions.push({ q:q, opts:[a,b,c,d], ans:ans, exp:exp, chapter:chapter });
+
+  // Clear form
+  ['aqQuestion','aqA','aqB','aqC','aqD','aqExp'].forEach(function(id) {
+    document.getElementById(id).value = '';
+  });
+
+  // Rebuild tabs and if current chapter matches, refresh
+  _gqBuildTabs();
+  if (_gqCurrentChapter === chapter || _gqCurrentChapter === 'all') {
+    gqReset();
+  }
+  _gqUpdateStats();
+
+  // Show success toast
+  var t = document.createElement('div');
+  t.textContent = '✅ Question added successfully!';
+  t.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:rgba(0,230,118,.9);color:#000;font-family:Baloo 2,cursive;font-size:13px;font-weight:700;padding:10px 22px;border-radius:30px;z-index:99999;box-shadow:0 4px 24px rgba(0,230,118,.5);pointer-events:none;';
+  document.body.appendChild(t);
+  setTimeout(function() { if (t.parentNode) t.remove(); }, 2000);
+}
+
+function openGlobalQuiz() {
+  document.getElementById('globalQuizModal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  _gqBuildTabs();
+  gqReset();
+}
+
+function closeGlobalQuiz() {
+  document.getElementById('globalQuizModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+document.getElementById('globalQuizModal').addEventListener('click', function(e) {
+  if (e.target === this) closeGlobalQuiz();
+});
+</script>
+<div class="modal-overlay" id="graphModal" onclick="closeGraphModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeGraphModal()">✕</button>
+    <div class="modal-title" id="modalTitle"></div>
+    <canvas id="modalCanvas"></canvas>
+    <div id="modalInfo"></div>
+    <div id="modalFormulas"></div>
+  </div>
+</div>
+
+<script>
+// ===================== NAVIGATION =====================
+function selectClass(num) {
+  if (num !== 12) {
+    var t = document.createElement('div');
+    t.textContent = '🔒 Class ' + num + ' content is coming soon! Stay tuned.';
+    t.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:rgba(0,229,255,.92);color:#000;font-family:Baloo 2,cursive;font-size:13px;font-weight:700;padding:12px 26px;border-radius:30px;z-index:99999;box-shadow:0 4px 24px rgba(0,229,255,.5);pointer-events:none;white-space:nowrap;';
+    document.body.appendChild(t);
+    setTimeout(function() { if (t.parentNode) t.remove(); }, 2800);
+    return;
+  }
+  document.getElementById('landingPage').style.display = 'none';
+  document.getElementById('mainPage').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function goToLanding() {
+  document.getElementById('mainPage').style.display = 'none';
+  document.getElementById('chapterPage').style.display = 'none';
+  document.getElementById('landingPage').style.display = 'flex';
+  window.scrollTo(0, 0);
+}
+
+function openChapter(id) {
+  document.getElementById('mainPage').style.display = 'none';
+  document.getElementById('chapterPage').style.display = 'block';
+  window.scrollTo(0, 0);
+  if (id === 'trig') {
+    document.getElementById('trigContent').style.display = 'block';
+    document.getElementById('rfContent').style.display = 'none';
+    initTrig();
+  }
+  if (id === 'rf') {
+    document.getElementById('rfContent').style.display = 'block';
+    document.getElementById('trigContent').style.display = 'none';
+  }
+}
+
+function showRfTab(name) {
+  document.querySelectorAll('#rfContent .section').forEach(function(s){ s.classList.remove('active'); });
+  document.querySelectorAll('#rfNav .nav-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('rf-' + name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'rfquiz') rfInitQuiz();
+}
+
+// ===================== RF QUIZ =====================
+var rfQuizData = [
+  {q:'A relation R on set A is called reflexive if:', opts:['(a,b)∈R ⟹ (b,a)∈R','(a,a)∈R for every a∈A','(a,b)∈R and (b,c)∈R ⟹ (a,c)∈R','R = A×A'], ans:1, exp:'Reflexive: (a,a)∈R for every a in A'},
+  {q:'A function f: X→Y is called onto (surjective) if:', opts:['f(x₁)=f(x₂) ⟹ x₁=x₂','Every y∈Y has at least one pre-image','f is one-one and onto','Domain = Co-domain'], ans:1, exp:'Onto: Range(f) = Co-domain = Y, every element of Y is mapped to'},
+  {q:'The domain of f(x) = √(x−3) is:', opts:['x > 3','x ≥ 3','x < 3','All reals'], ans:1, exp:'For √(x−3): need x−3 ≥ 0 ⟹ x ≥ 3, so domain = [3, ∞)'},
+  {q:'If f(x)=2x+1 and g(x)=x², then (gof)(x) = ?', opts:['2x²+1','(2x+1)²','4x²+1','x²+1'], ans:1, exp:'(gof)(x) = g(f(x)) = g(2x+1) = (2x+1)²'},
+  {q:'The range of signum function sgn(x) is:', opts:['ℝ','(0,∞)','[0,∞)','{-1, 0, 1}'], ans:3, exp:'Signum function only takes values -1, 0, or 1'},
+  {q:'A bijective function is one that is:', opts:['One-one only','Onto only','Both one-one and onto','Neither one-one nor onto'], ans:2, exp:'Bijective = Injective (one-one) + Surjective (onto)'},
+  {q:'The domain of f(x) = log(x−2) is:', opts:['x ≥ 2','x > 2','x > 0','All reals'], ans:1, exp:'For log(x−2): need x−2 > 0 ⟹ x > 2, domain = (2, ∞)'},
+  {q:'If |A|=3 and |B|=4, total number of functions A→B is:', opts:['12','64','81','24'], ans:1, exp:'Total functions = nᵐ = 4³ = 64'},
+  {q:'An equivalence relation must be:', opts:['Reflexive only','Symmetric only','Reflexive and Symmetric only','Reflexive, Symmetric and Transitive'], ans:3, exp:'Equivalence relation = Reflexive + Symmetric + Transitive — all three are required'},
+  {q:'R⁻¹ = {(b,a) : (a,b)∈R} is called the:', opts:['Inverse Relation','Symmetric Relation','Reflexive Closure','Equivalence Class'], ans:0, exp:'The inverse relation R⁻¹ reverses all ordered pairs of R'},
+];
+var rfQIdx=0, rfQScore=0, rfQCorrect=0, rfQWrong=0, rfQAnswered=false;
+
+function rfInitQuiz() { rfQIdx=0; rfQScore=0; rfQCorrect=0; rfQWrong=0; rfUpdateStats(); rfRenderQ(); }
+function rfResetQuiz() { rfInitQuiz(); }
+
+function rfUpdateStats() {
+  document.getElementById('rfScore').textContent=rfQScore;
+  document.getElementById('rfCorrect').textContent=rfQCorrect;
+  document.getElementById('rfWrong').textContent=rfQWrong;
+  document.getElementById('rfTotal').textContent=rfQIdx+'/10';
+  document.getElementById('rfProgFill').style.width=(rfQIdx/10*100)+'%';
+}
+
+function rfRenderQ() {
+  if(rfQIdx>=rfQuizData.length){
+    document.getElementById('rfQuizArea').innerHTML='<div style="text-align:center;padding:2rem"><div style="font-size:48px">🎉</div><div style="font-size:24px;font-weight:800;color:var(--gold);margin:12px 0">Quiz Complete!</div><div style="font-size:16px;color:var(--cyan)">Score: '+rfQScore+'/10</div><div style="font-size:13px;color:var(--text-sec);margin-top:8px">'+(rfQScore>=8?'Excellent! IIT JEE ready 🚀':rfQScore>=5?'Good work! Keep practicing 💪':'Keep studying, you can do it! 📚')+'</div></div>';
+    document.getElementById('rfNextBtn').style.display='none';
+    return;
+  }
+  rfQAnswered=false;
+  var q=rfQuizData[rfQIdx];
+  var html='<div class="quiz-q">Q'+(rfQIdx+1)+'. '+q.q+'</div><div class="opts">';
+  q.opts.forEach(function(o,i){html+='<button class="opt" onclick="rfAnswerQ('+i+')">'+String.fromCharCode(65+i)+'. '+o+'</button>';});
+  html+='</div><div class="exp-box" id="rfExpBox">'+q.exp+'</div>';
+  document.getElementById('rfQuizArea').innerHTML=html;
+  document.getElementById('rfNextBtn').style.display='none';
+}
+
+function rfAnswerQ(i) {
+  if(rfQAnswered)return; rfQAnswered=true;
+  var q=rfQuizData[rfQIdx];
+  var opts=document.querySelectorAll('#rfQuizArea .opt');
+  opts.forEach(function(o,idx){ if(idx===q.ans)o.classList.add('correct'); else if(idx===i&&i!==q.ans)o.classList.add('wrong'); o.style.pointerEvents='none'; });
+  if(i===q.ans){rfQScore++;rfQCorrect++;}else{rfQWrong++;}
+  rfQIdx++; rfUpdateStats();
+  document.getElementById('rfExpBox').classList.add('show');
+  document.getElementById('rfNextBtn').style.display='inline-flex';
+}
+
+function rfNextQ() { rfRenderQ(); }
+
+function goHome() {
+  document.getElementById('chapterPage').style.display = 'none';
+  document.getElementById('mainPage').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function showTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'graphs') setTimeout(buildGraphCards, 50);
+  if (name === 'quiz') initQuiz();
+}
+
+// ===================== 33 FORMULAS =====================
+var formulas33 = [
+  'sin²θ + cos²θ = 1',
+  '1 + tan²θ = sec²θ',
+  '1 + cot²θ = cosec²θ',
+  'sin(A+B) = sinA cosB + cosA sinB',
+  'sin(A−B) = sinA cosB − cosA sinB',
+  'cos(A+B) = cosA cosB − sinA sinB',
+  'cos(A−B) = cosA cosB + sinA sinB',
+  'tan(A+B) = (tanA+tanB)/(1−tanAtanB)',
+  'tan(A−B) = (tanA−tanB)/(1+tanAtanB)',
+  'sin 2A = 2 sinA cosA',
+  'cos 2A = cos²A − sin²A = 2cos²A−1 = 1−2sin²A',
+  'tan 2A = 2tanA/(1−tan²A)',
+  'sin 3A = 3sinA − 4sin³A',
+  'cos 3A = 4cos³A − 3cosA',
+  'tan 3A = (3tanA−tan³A)/(1−3tan²A)',
+  '2sinA cosB = sin(A+B) + sin(A−B)',
+  '2cosA sinB = sin(A+B) − sin(A−B)',
+  '2cosA cosB = cos(A+B) + cos(A−B)',
+  '2sinA sinB = cos(A−B) − cos(A+B)',
+  'sinC+sinD = 2sin((C+D)/2)cos((C−D)/2)',
+  'sinC−sinD = 2cos((C+D)/2)sin((C−D)/2)',
+  'cosC+cosD = 2cos((C+D)/2)cos((C−D)/2)',
+  'cosC−cosD = −2sin((C+D)/2)sin((C−D)/2)',
+  'sin(A/2) = ±√((1−cosA)/2)',
+  'cos(A/2) = ±√((1+cosA)/2)',
+  'tan(A/2) = sinA/(1+cosA) = (1−cosA)/sinA',
+  'sin⁻¹x + cos⁻¹x = π/2',
+  'tan⁻¹x + cot⁻¹x = π/2',
+  'sec⁻¹x + cosec⁻¹x = π/2',
+  'tan⁻¹x+tan⁻¹y = tan⁻¹((x+y)/(1−xy)), xy<1',
+  '2tan⁻¹x = sin⁻¹(2x/(1+x²)), |x|≤1',
+  'sin⁻¹(−x)=−sin⁻¹x ; cos⁻¹(−x)=π−cos⁻¹x',
+  'a sinθ+b cosθ = √(a²+b²) sin(θ+φ), tanφ=b/a'
+];
+
+function buildFormulas33() {
+  var el = document.getElementById('formulaList');
+  if (!el || el.children.length > 0) return;
+  formulas33.forEach(function(f, i) {
+    var div = document.createElement('div');
+    div.className = 'num-item';
+    div.innerHTML = '<div class="num-badge">'+(i+1)+'</div><div class="num-text">'+f+'</div>';
+    el.appendChild(div);
+  });
+}
+
+// ===================== GRAPHS =====================
+var _gNormal = [
+  { name:'sin x', color:'#00E5FF', fn:Math.sin, domain:'ℝ', range:'[−1,1]', period:'2π', amplitude:'1',
+    asymptotes:false, formulas:['sin(-x)=-sinx','sin(π-x)=sinx','sin 2x=2sinx cosx'] },
+  { name:'cos x', color:'#FFD700', fn:Math.cos, domain:'ℝ', range:'[−1,1]', period:'2π', amplitude:'1',
+    asymptotes:false, formulas:['cos(-x)=cosx','cos(π-x)=-cosx','cos 2x=2cos²x-1'] },
+  { name:'tan x', color:'#FF4081', fn:Math.tan, domain:'ℝ−{(2n+1)π/2}', range:'(−∞,+∞)', period:'π', amplitude:'∞',
+    asymptotes:true, asymX:function(x){return Math.abs(Math.cos(x))<0.05;}, formulas:['tan(-x)=-tanx','tan(π+x)=tanx'] },
+  { name:'cosec x', color:'#B388FF', fn:function(x){return 1/Math.sin(x);}, domain:'ℝ−{nπ}', range:'(−∞,−1]∪[1,+∞)', period:'2π', amplitude:'∞',
+    asymptotes:true, asymX:function(x){return Math.abs(Math.sin(x))<0.05;}, formulas:['cosec²x=1+cot²x'] },
+  { name:'sec x', color:'#00E676', fn:function(x){return 1/Math.cos(x);}, domain:'ℝ−{(2n+1)π/2}', range:'(−∞,−1]∪[1,+∞)', period:'2π', amplitude:'∞',
+    asymptotes:true, asymX:function(x){return Math.abs(Math.cos(x))<0.05;}, formulas:['sec²x=1+tan²x'] },
+  { name:'cot x', color:'#FFA500', fn:function(x){var s=Math.sin(x);return s===0?NaN:Math.cos(x)/s;}, domain:'ℝ−{nπ}', range:'(−∞,+∞)', period:'π', amplitude:'∞',
+    asymptotes:true, asymX:function(x){return Math.abs(Math.sin(x))<0.05;}, formulas:['cot(-x)=-cotx'] }
+];
+var _gInverse = [
+  { name:'sin⁻¹ x', color:'#00E5FF', fn:Math.asin, domain:'[−1,1]', range:'[−π/2,π/2]', period:'—', amplitude:'π/2', asymptotes:false, formulas:['sin⁻¹(-x)=-sin⁻¹x','sin⁻¹x+cos⁻¹x=π/2'] },
+  { name:'cos⁻¹ x', color:'#FFD700', fn:Math.acos, domain:'[−1,1]', range:'[0,π]', period:'—', amplitude:'π', asymptotes:false, formulas:['cos⁻¹(-x)=π-cos⁻¹x'] },
+  { name:'tan⁻¹ x', color:'#FF4081', fn:Math.atan, domain:'ℝ', range:'(−π/2,π/2)', period:'—', amplitude:'π/2', asymptotes:false, formulas:['tan⁻¹(-x)=-tan⁻¹x','tan⁻¹x+cot⁻¹x=π/2'] }
+];
+var _graphsBuilt = false;
+
+function _buildMiniCard(info, isInverse) {
+  var div = document.createElement('div');
+  div.className = 'graph-card';
+  var title = document.createElement('div');
+  title.className = 'graph-title';
+  title.style.color = info.color;
+  title.style.textShadow = '0 0 10px ' + info.color + '66';
+  title.textContent = (isInverse ? 'f(x) = ' : 'y = ') + info.name;
+  div.appendChild(title);
+  var cv = document.createElement('canvas');
+  cv.className = 'graph-canvas'; cv.width = 120; cv.height = 70;
+  div.appendChild(cv);
+  var infoDiv = document.createElement('div');
+  infoDiv.className = 'graph-info';
+  [info.domain, info.range, 'T:'+info.period].forEach(function(t, i) {
+    var s = document.createElement('span');
+    s.className = 'graph-tag' + (i===1?' gold':i===2?' pink':'');
+    s.textContent = t; infoDiv.appendChild(s);
+  });
+  div.appendChild(infoDiv);
+  div.addEventListener('click', function() { openGraphModal(info, isInverse); });
+  return { div: div, canvas: cv };
+}
+
+function _drawGraph(cv, info, isInverse, W, H) {
+  var c = cv.getContext('2d');
+  c.clearRect(0, 0, W, H);
+  var isInv = !!isInverse;
+  var xmin, xmax, ymin, ymax;
+  if (isInv) { xmin=-1.5; xmax=1.5; ymin=-2; ymax=2; }
+  else { xmin=-2.5*Math.PI; xmax=2.5*Math.PI; ymin=-4; ymax=4; }
+  function toX(x){return (x-xmin)/(xmax-xmin)*W;}
+  function toY(y){return H-(y-ymin)/(ymax-ymin)*H;}
+  c.strokeStyle='rgba(42,31,74,0.5)'; c.lineWidth=0.5;
+  for(var gx=-7;gx<=7;gx++){var px=toX(gx*Math.PI/2);c.beginPath();c.moveTo(px,0);c.lineTo(px,H);c.stroke();}
+  for(var gy=-6;gy<=6;gy++){var py=toY(gy);c.beginPath();c.moveTo(0,py);c.lineTo(W,py);c.stroke();}
+  c.strokeStyle='rgba(180,160,255,0.6)'; c.lineWidth=1.5;
+  c.beginPath();c.moveTo(0,toY(0));c.lineTo(W,toY(0));c.stroke();
+  c.beginPath();c.moveTo(toX(0),0);c.lineTo(toX(0),H);c.stroke();
+  c.strokeStyle=info.color; c.lineWidth=W>200?2.5:1.8; c.shadowBlur=8; c.shadowColor=info.color;
+  var steps=800, dx=(xmax-xmin)/steps;
+  var started=false, prevY=null;
+  c.beginPath();
+  for(var i=0;i<=steps;i++){
+    var x=xmin+i*dx, y;
+    try{y=info.fn(x);}catch(e){started=false;continue;}
+    if(!isFinite(y)||isNaN(y)){started=false;prevY=null;continue;}
+    if(info.asymptotes&&info.asymX&&info.asymX(x)){started=false;prevY=null;continue;}
+    if(Math.abs(y)>Math.abs(ymax)*1.5){started=false;prevY=null;continue;}
+    if(prevY!==null&&Math.abs(y-prevY)>8){started=false;}
+    var px2=toX(x), py2=toY(y);
+    if(!started){c.moveTo(px2,py2);started=true;}
+    else{c.lineTo(px2,py2);}
+    prevY=y;
+  }
+  c.stroke(); c.shadowBlur=0;
+  if(W>300){
+    c.fillStyle='rgba(200,180,255,0.8)'; c.font='11px JetBrains Mono,monospace'; c.textAlign='center';
+    c.fillText('π',toX(Math.PI),toY(0)+14);
+    c.fillText('−π',toX(-Math.PI),toY(0)+14);
+    if(!isInv){c.fillText('2π',toX(2*Math.PI),toY(0)+14);c.fillText('−2π',toX(-2*Math.PI),toY(0)+14);}
+    c.textAlign='right';
+    c.fillText('1',toX(0)-4,toY(1)+4);
+    c.fillText('-1',toX(0)-4,toY(-1)+4);
+  }
+}
+
+function openGraphModal(info, isInverse) {
+  var modal=document.getElementById('graphModal');
+  var cv=document.getElementById('modalCanvas');
+  var title=document.getElementById('modalTitle');
+  var infoDiv=document.getElementById('modalInfo');
+  var fmlDiv=document.getElementById('modalFormulas');
+  title.style.color=info.color; title.style.textShadow='0 0 16px '+info.color+'88';
+  title.textContent=(isInverse?'f(x) = ':'y = ')+info.name;
+  var W=Math.min(660,window.innerWidth-80);
+  cv.width=W; cv.height=Math.round(W*0.6);
+  _drawGraph(cv,info,isInverse,W,cv.height);
+  infoDiv.innerHTML='';
+  [{label:'Domain: '+info.domain,cls:''},{label:'Range: '+info.range,cls:'gold'},{label:'Period: '+info.period,cls:''},{label:'Amplitude: '+info.amplitude,cls:'pink'}].forEach(function(t){
+    var s=document.createElement('span'); s.className='graph-tag'+(t.cls?' '+t.cls:''); s.textContent=t.label; infoDiv.appendChild(s);
+  });
+  fmlDiv.innerHTML='<div style="font-size:12px;font-weight:700;color:#9B8FC4;letter-spacing:1px;margin-bottom:8px;">KEY FORMULAS</div>';
+  if(info.formulas){var grid=document.createElement('div');grid.style.cssText='display:flex;flex-wrap:wrap;gap:6px;';info.formulas.forEach(function(f){var s=document.createElement('span');s.style.cssText='background:rgba(124,77,255,.15);color:#B388FF;font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px;font-family:JetBrains Mono,monospace;border:1px solid rgba(124,77,255,.25);';s.textContent=f;grid.appendChild(s);});fmlDiv.appendChild(grid);}
+  modal.style.display='block'; document.body.style.overflow='hidden';
+}
+
+function closeGraphModal(e) {
+  if(e&&e.target!==document.getElementById('graphModal')&&e.type==='click')return;
+  document.getElementById('graphModal').style.display='none';
+  document.body.style.overflow='';
+}
+
+function buildGraphCards() {
+  if (_graphsBuilt) return;
+  _graphsBuilt = true;
+  var ng=document.getElementById('normalCardGrid');
+  var ig=document.getElementById('inverseCardGrid');
+  if(!ng||!ig) return;
+  _gNormal.forEach(function(info){var res=_buildMiniCard(info,false);ng.appendChild(res.div);_drawGraph(res.canvas,info,false,120,70);});
+  _gInverse.forEach(function(info){var res=_buildMiniCard(info,true);ig.appendChild(res.div);_drawGraph(res.canvas,info,true,120,70);});
+}
+
+// ===================== QUIZ =====================
+var quizData = [
+  {q:'sin 30° + cos 60° = ?', opts:['1','0.5','√3/2','2'], ans:0, exp:'sin 30°=½, cos 60°=½, sum=1'},
+  {q:'Value of sin²45° + cos²45°', opts:['0','1','√2','2'], ans:1, exp:'Pythagorean identity: sin²θ+cos²θ=1 always'},
+  {q:'tan 45° = ?', opts:['0','√3','1','1/√3'], ans:2, exp:'tan 45°=sin45°/cos45°=(1/√2)/(1/√2)=1'},
+  {q:'Which is correct?', opts:['1+tan²θ=sec²θ','1+tan²θ=cosec²θ','1+cot²θ=sec²θ','tan²θ+cos²θ=1'], ans:0, exp:'1+tan²θ=sec²θ is a standard Pythagorean identity'},
+  {q:'sin(90°−θ) = ?', opts:['sinθ','-sinθ','cosθ','-cosθ'], ans:2, exp:'Complementary angle: sin(90°−θ)=cosθ'},
+  {q:'cos(180°−θ) = ?', opts:['cosθ','sinθ','-sinθ','-cosθ'], ans:3, exp:'cos(π−θ)=−cosθ (Quadrant II, cos is negative)'},
+  {q:'sin 2A = ?', opts:['2sinA','cos²A−sin²A','2sinA cosA','2cosA'], ans:2, exp:'Double angle: sin 2A=2 sinA cosA'},
+  {q:'Principal range of sin⁻¹ x is?', opts:['[0,π]','(−π/2,π/2)','[−π/2,π/2]','(0,π)'], ans:2, exp:'sin⁻¹ x has principal value branch [−π/2, π/2]'},
+  {q:'sin⁻¹ x + cos⁻¹ x = ?', opts:['π','π/2','0','2π'], ans:1, exp:'Complementary inverse: sin⁻¹x+cos⁻¹x=π/2 for x∈[−1,1]'},
+  {q:'Period of tan x is?', opts:['2π','π/2','π','4π'], ans:2, exp:'tan x repeats every π radians'},
+];
+var qIdx=0, qScore=0, qCorrect=0, qWrong=0, qAnswered=false;
+
+function initQuiz() { qIdx=0;qScore=0;qCorrect=0;qWrong=0; updateStats(); renderQ(); }
+function resetQuiz() { initQuiz(); }
+
+function updateStats() {
+  document.getElementById('qScore').textContent=qScore;
+  document.getElementById('qCorrect').textContent=qCorrect;
+  document.getElementById('qWrong').textContent=qWrong;
+  document.getElementById('qTotal').textContent=qIdx+'/10';
+  document.getElementById('progFill').style.width=(qIdx/10*100)+'%';
+}
+
+function renderQ() {
+  if(qIdx>=quizData.length){
+    document.getElementById('quizArea').innerHTML='<div style="text-align:center;padding:2rem"><div style="font-size:48px">🎉</div><div style="font-size:24px;font-weight:800;color:var(--gold);margin:12px 0">Quiz Complete!</div><div style="font-size:16px;color:var(--cyan)">Score: '+qScore+'/10</div><div style="font-size:13px;color:var(--text-sec);margin-top:8px">'+(qScore>=8?'Excellent! IIT JEE ready 🚀':qScore>=5?'Good work! Keep practicing 💪':'Keep studying, you can do it! 📚')+'</div></div>';
+    document.getElementById('nextBtn').style.display='none';
+    return;
+  }
+  qAnswered=false;
+  var q=quizData[qIdx];
+  var html='<div class="quiz-q">Q'+(qIdx+1)+'. '+q.q+'</div><div class="opts">';
+  q.opts.forEach(function(o,i){html+='<button class="opt" onclick="answerQ('+i+')">'+String.fromCharCode(65+i)+'. '+o+'</button>';});
+  html+='</div><div class="exp-box" id="expBox">'+q.exp+'</div>';
+  document.getElementById('quizArea').innerHTML=html;
+  document.getElementById('nextBtn').style.display='none';
+}
+
+function answerQ(i) {
+  if(qAnswered)return; qAnswered=true;
+  var q=quizData[qIdx];
+  var opts=document.querySelectorAll('.opt');
+  opts.forEach(function(o,idx){ if(idx===q.ans)o.classList.add('correct'); else if(idx===i&&i!==q.ans)o.classList.add('wrong'); o.style.pointerEvents='none'; });
+  if(i===q.ans){qScore++;qCorrect++;}else{qWrong++;}
+  qIdx++; updateStats();
+  document.getElementById('expBox').classList.add('show');
+  document.getElementById('nextBtn').style.display='inline-flex';
+}
+
+function nextQ() { renderQ(); }
+
+// ===================== INIT =====================
+var _trigInited = false;
+function initTrig() {
+  if (_trigInited) return;
+  _trigInited = true;
+  buildFormulas33();
+}
+
+// ===================== SECURITY =====================
+(function() {
+  // Disable right-click
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    showSecurityToast('🔒 Right-click disabled!');
+    return false;
+  });
+
+  // Disable text selection
+  document.addEventListener('selectstart', function(e) { e.preventDefault(); return false; });
+  document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
+
+  // Disable copy/cut
+  document.addEventListener('copy', function(e) { e.preventDefault(); showSecurityToast('🔒 Copying not allowed!'); return false; });
+  document.addEventListener('cut', function(e) { e.preventDefault(); return false; });
+
+  // Block keyboard shortcuts
+  document.addEventListener('keydown', function(e) {
+    // F12 - DevTools
+    if (e.key === 'F12') { e.preventDefault(); showSecurityToast('🔒 DevTools blocked!'); return false; }
+    // Ctrl+Shift+I/J/C/U, Ctrl+U (view source), Ctrl+S (save), Ctrl+P (print), Ctrl+A (select all)
+    if (e.ctrlKey && (
+      e.key === 'u' || e.key === 'U' ||
+      e.key === 's' || e.key === 'S' ||
+      e.key === 'p' || e.key === 'P' ||
+      e.key === 'a' || e.key === 'A'
+    )) { e.preventDefault(); showSecurityToast('🔒 Shortcut blocked!'); return false; }
+    if (e.ctrlKey && e.shiftKey && (
+      e.key === 'i' || e.key === 'I' ||
+      e.key === 'j' || e.key === 'J' ||
+      e.key === 'c' || e.key === 'C' ||
+      e.key === 'k' || e.key === 'K'
+    )) { e.preventDefault(); showSecurityToast('🔒 DevTools blocked!'); return false; }
+    // PrintScreen
+    if (e.key === 'PrintScreen') { e.preventDefault(); showSecurityToast('🔒 Screenshot blocked!'); return false; }
+  });
+
+  // DevTools detection via window size change
+  var devToolsOpen = false;
+  setInterval(function() {
+    if (window.outerWidth - window.innerWidth > 200 || window.outerHeight - window.innerHeight > 200) {
+      if (!devToolsOpen) {
+        devToolsOpen = true;
+        showSecurityToast('⚠️ Developer Tools detected!');
+      }
+    } else { devToolsOpen = false; }
+  }, 1000);
+
+  // CSS: disable user-select globally
+  var style = document.createElement('style');
+  style.textContent = '* { -webkit-user-select: none !important; -moz-user-select: none !important; -ms-user-select: none !important; user-select: none !important; } input, textarea { user-select: text !important; }';
+  document.head.appendChild(style);
+})();
+
+function showSecurityToast(msg) {
+  var existing = document.getElementById('secToast');
+  if (existing) existing.remove();
+  var t = document.createElement('div');
+  t.id = 'secToast';
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:rgba(255,23,68,.9);color:#fff;font-family:Baloo 2,cursive;font-size:13px;font-weight:700;padding:10px 22px;border-radius:30px;z-index:99999;box-shadow:0 4px 24px rgba(255,23,68,.5);animation:toastIn .3s ease;pointer-events:none;';
+  if (!document.getElementById('toastAnim')) {
+    var st = document.createElement('style');
+    st.id = 'toastAnim';
+    st.textContent = '@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(-12px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}';
+    document.head.appendChild(st);
+  }
+  document.body.appendChild(t);
+  setTimeout(function() { if (t.parentNode) t.remove(); }, 2200);
+}
+
+// ===================== STAR TOUCH EFFECT =====================
+(function() {
+  var starColors = ['#FFD700','#00E5FF','#FF4081','#00E676','#B388FF','#FFA500','#fff','#FF6E6E','#7FFF00','#FF69B4'];
+  var starShapes = ['★','✦','✧','⭐','💫','✨','🌟','⚡','◆','•'];
+
+  function rand(min, max) { return Math.random() * (max - min) + min; }
+
+  function spawnStars(x, y) {
+    var count = Math.floor(rand(10, 18));
+    for (var i = 0; i < count; i++) {
+      (function(i) {
+        setTimeout(function() {
+          var el = document.createElement('div');
+          var color = starColors[Math.floor(Math.random() * starColors.length)];
+          var shape = starShapes[Math.floor(Math.random() * starShapes.length)];
+          var size = rand(14, 32);
+          var angle = rand(0, 360);
+          var dist = rand(40, 120);
+          var dx = Math.cos(angle * Math.PI / 180) * dist;
+          var dy = Math.sin(angle * Math.PI / 180) * dist;
+          var rot = rand(-360, 360);
+          var duration = rand(600, 1100);
+
+          el.textContent = shape;
+          el.style.cssText = [
+            'position:fixed',
+            'left:' + x + 'px',
+            'top:' + y + 'px',
+            'font-size:' + size + 'px',
+            'color:' + color,
+            'pointer-events:none',
+            'z-index:99998',
+            'transform:translate(-50%,-50%) rotate(0deg)',
+            'transition:transform ' + duration + 'ms cubic-bezier(.2,.8,.3,1), opacity ' + duration + 'ms ease',
+            'opacity:1',
+            'text-shadow:0 0 8px ' + color + ', 0 0 16px ' + color,
+            'will-change:transform,opacity',
+            'line-height:1'
+          ].join(';');
+          document.body.appendChild(el);
+
+          requestAnimationFrame(function() {
+            requestAnimationFrame(function() {
+              el.style.transform = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) rotate(' + rot + 'deg) scale(0.1)';
+              el.style.opacity = '0';
+            });
+          });
+
+          setTimeout(function() { if (el.parentNode) el.remove(); }, duration + 50);
+        }, i * 30);
+      })(i);
+    }
+
+    // Ripple ring effect
+    var ripple = document.createElement('div');
+    ripple.style.cssText = [
+      'position:fixed',
+      'left:' + x + 'px',
+      'top:' + y + 'px',
+      'width:10px',
+      'height:10px',
+      'border-radius:50%',
+      'border:2px solid #FFD700',
+      'pointer-events:none',
+      'z-index:99997',
+      'transform:translate(-50%,-50%) scale(0)',
+      'opacity:0.9',
+      'transition:transform 0.5s ease, opacity 0.5s ease',
+      'box-shadow:0 0 12px #FFD700'
+    ].join(';');
+    document.body.appendChild(ripple);
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        ripple.style.transform = 'translate(-50%,-50%) scale(12)';
+        ripple.style.opacity = '0';
+      });
+    });
+    setTimeout(function() { if (ripple.parentNode) ripple.remove(); }, 550);
+  }
+
+  document.addEventListener('click', function(e) { spawnStars(e.clientX, e.clientY); });
+  document.addEventListener('touchstart', function(e) {
+    var touches = e.touches;
+    for (var i = 0; i < touches.length; i++) {
+      spawnStars(touches[i].clientX, touches[i].clientY);
+    }
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
